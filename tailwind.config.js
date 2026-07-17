@@ -55,11 +55,32 @@ module.exports = {
           DEFAULT: "hsl(var(--card))",
           foreground: "hsl(var(--card-foreground))",
         },
+        // New deep-space palette
+        space: {
+          black: "#050510",
+          navy: "#0d0d2b",
+          card: "#111133",
+        },
+        indigo: {
+          DEFAULT: "#6366f1",
+          light: "#818cf8",
+          dark: "#4f46e5",
+        },
+        violet: {
+          DEFAULT: "#a855f7",
+          light: "#c084fc",
+          dark: "#9333ea",
+        },
       },
       borderRadius: {
         lg: "var(--radius)",
         md: "calc(var(--radius) - 2px)",
         sm: "calc(var(--radius) - 4px)",
+      },
+      backgroundImage: {
+        "gradient-radial": "radial-gradient(var(--tw-gradient-stops))",
+        "gradient-indigo-violet":
+          "linear-gradient(135deg, #6366f1 0%, #a855f7 100%)",
       },
       keyframes: {
         "accordion-down": {
@@ -70,13 +91,27 @@ module.exports = {
           from: { height: "var(--radix-accordion-content-height)" },
           to: { height: 0 },
         },
+        "fade-in-up": {
+          "0%": { opacity: 0, transform: "translateY(24px)" },
+          "100%": { opacity: 1, transform: "translateY(0)" },
+        },
+        "pulse-slow": {
+          "0%, 100%": { opacity: 0.6 },
+          "50%": { opacity: 1 },
+        },
+        shimmer: {
+          "0%": { backgroundPosition: "-200% 0" },
+          "100%": { backgroundPosition: "200% 0" },
+        },
       },
       animation: {
         "accordion-down": "accordion-down 0.2s ease-out",
         "accordion-up": "accordion-up 0.2s ease-out",
+        "fade-in-up": "fade-in-up 0.8s ease-out forwards",
+        "pulse-slow": "pulse-slow 3s ease-in-out infinite",
+        shimmer: "shimmer 2.5s linear infinite",
       },
     },
   },
   plugins: [require("tailwindcss-animate")],
-}
-
+};

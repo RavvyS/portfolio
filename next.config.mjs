@@ -13,6 +13,7 @@ try {
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  output: 'export',
   eslint: {
     ignoreDuringBuilds: true,
   },
@@ -27,6 +28,14 @@ const nextConfig = {
     parallelServerBuildTraces: true,
     parallelServerCompiles: true,
   },
+}
+
+const isGitHubPagesBuild = process.env.GITHUB_ACTIONS === 'true'
+const repoName = process.env.GITHUB_REPOSITORY?.split('/')[1]
+
+if (isGitHubPagesBuild && repoName) {
+  nextConfig.basePath = `/${repoName}`
+  nextConfig.assetPrefix = `/${repoName}/`
 }
 
 if (userConfig) {

@@ -4,89 +4,184 @@
 
 @layer base {
   :root {
-    --background: 0 0% 100%;
-    --foreground: 222.2 84% 4.9%;
-
-    --card: 0 0% 100%;
-    --card-foreground: 222.2 84% 4.9%;
-
-    --popover: 0 0% 100%;
-    --popover-foreground: 222.2 84% 4.9%;
-
-    --primary: 222.2 47.4% 11.2%;
-    --primary-foreground: 210 40% 98%;
-
-    --secondary: 210 40% 96.1%;
-    --secondary-foreground: 222.2 47.4% 11.2%;
-
-    --muted: 210 40% 96.1%;
-    --muted-foreground: 215.4 16.3% 46.9%;
-
-    --accent: 210 40% 96.1%;
-    --accent-foreground: 222.2 47.4% 11.2%;
-
+    --background: 0 0% 5%;
+    --foreground: 0 0% 90%;
+    --card: 0 0% 9%;
+    --card-foreground: 0 0% 90%;
+    --popover: 0 0% 9%;
+    --popover-foreground: 0 0% 90%;
+    --primary: 0 0% 65%;
+    --primary-foreground: 0 0% 98%;
+    --secondary: 0 0% 13%;
+    --secondary-foreground: 0 0% 90%;
+    --muted: 0 0% 13%;
+    --muted-foreground: 0 0% 50%;
+    --accent: 0 0% 55%;
+    --accent-foreground: 0 0% 98%;
     --destructive: 0 84.2% 60.2%;
-    --destructive-foreground: 210 40% 98%;
-
-    --border: 214.3 31.8% 91.4%;
-    --input: 214.3 31.8% 91.4%;
-    --ring: 222.2 84% 4.9%;
-
-    --radius: 0.5rem;
-  }
-
-  .dark {
-    --background: 222.2 84% 4.9%;
-    --foreground: 210 40% 98%;
-
-    --card: 222.2 84% 4.9%;
-    --card-foreground: 210 40% 98%;
-
-    --popover: 222.2 84% 4.9%;
-    --popover-foreground: 210 40% 98%;
-
-    --primary: 210 40% 98%;
-    --primary-foreground: 222.2 47.4% 11.2%;
-
-    --secondary: 217.2 32.6% 17.5%;
-    --secondary-foreground: 210 40% 98%;
-
-    --muted: 217.2 32.6% 17.5%;
-    --muted-foreground: 215 20.2% 65.1%;
-
-    --accent: 217.2 32.6% 17.5%;
-    --accent-foreground: 210 40% 98%;
-
-    --destructive: 0 62.8% 30.6%;
-    --destructive-foreground: 210 40% 98%;
-
-    --border: 217.2 32.6% 17.5%;
-    --input: 217.2 32.6% 17.5%;
-    --ring: 212.7 26.8% 83.9%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 0 0% 20%;
+    --input: 0 0% 13%;
+    --ring: 0 0% 65%;
+    --radius: 0.75rem;
   }
 }
 
 @layer base {
-  * {
-    @apply border-border;
-  }
+  * { @apply border-border; }
   body {
     @apply bg-background text-foreground;
-    /* Hide scrollbar for Chrome, Safari and Opera */
-    &::-webkit-scrollbar {
-      display: none;
-    }
-    /* Hide scrollbar for IE, Edge and Firefox */
-    -ms-overflow-style: none;  /* IE and Edge */
-    scrollbar-width: none;  /* Firefox */
+    background-color: #0c0c0c;
+    color: #e5e5e5;
+    &::-webkit-scrollbar { display: none; }
+    -ms-overflow-style: none;
+    scrollbar-width: none;
   }
-  h1,
-  h2,
-  h3,
-  h4,
-  h5,
-  h6 {
-    @apply font-heading;
-  }
+  h1, h2, h3, h4, h5, h6 { @apply font-heading; }
 }
 
+/* ─── Design Tokens ──────────────────────────── */
+:root {
+  --bg-0:        #0c0c0c;   /* page base          */
+  --bg-1:        #131313;   /* alternating section */
+  --bg-card:     #1a1a1a;   /* card surface        */
+  --accent:      #a3a3a3;   /* gray-400            */
+  --accent-dim:  #737373;   /* gray-500            */
+  --accent-glow: rgba(163, 163, 163, 0.15);
+  --border-sub:  rgba(163, 163, 163, 0.12);
+  --text-hi:     #f5f5f5;
+  --text-lo:     #737373;
+}
+
+/* ─── Gradient text (white → gray) ───────────── */
+.gradient-text {
+  background: linear-gradient(135deg, #ffffff 0%, #d4d4d4 50%, #a3a3a3 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ─── Glass card ──────────────────────────────── */
+.glass-card {
+  background: rgba(26, 26, 26, 0.7);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(163, 163, 163, 0.12);
+  border-radius: 1rem;
+}
+
+/* ─── Nav ─────────────────────────────────────── */
+.nav-glass {
+  background: rgba(12, 12, 12, 0.85);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(163, 163, 163, 0.12);
+}
+
+/* ─── Typing cursor ───────────────────────────── */
+.cursor-blink { animation: blink 1s step-end infinite; }
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0; }
+}
+
+/* ─── Skill badges ────────────────────────────── */
+.skill-badge {
+  background: rgba(26, 26, 26, 0.9);
+  border: 1px solid rgba(163, 163, 163, 0.18);
+  border-radius: 9999px;
+  padding: 0.4rem 1rem;
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: #d4d4d4;
+  transition: all 0.25s ease;
+  cursor: default;
+  white-space: nowrap;
+}
+.skill-badge:hover {
+  background: rgba(163, 163, 163, 0.1);
+  border-color: rgba(163, 163, 163, 0.45);
+  box-shadow: 0 0 12px rgba(163, 163, 163, 0.15);
+  transform: translateY(-2px);
+}
+
+/* ─── Project cards ───────────────────────────── */
+.project-card {
+  background: rgba(26, 26, 26, 0.7);
+  border: 1px solid rgba(163, 163, 163, 0.10);
+  border-radius: 1rem;
+  padding: 1.5rem;
+  transition: all 0.3s ease;
+}
+.project-card:hover {
+  border-color: rgba(163, 163, 163, 0.35);
+  box-shadow: 0 0 28px rgba(163, 163, 163, 0.08), 0 8px 32px rgba(0,0,0,0.4);
+  transform: translateY(-4px);
+}
+
+/* ─── Timeline ────────────────────────────────── */
+.timeline-dot {
+  width: 14px;
+  height: 14px;
+  border-radius: 9999px;
+  background: linear-gradient(135deg, #a3a3a3, #737373);
+  box-shadow: 0 0 10px rgba(163, 163, 163, 0.4);
+  flex-shrink: 0;
+}
+
+/* ─── Section divider ─────────────────────────── */
+.section-divider {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(163,163,163,0.18), transparent);
+}
+
+/* ─── Avatar ring ─────────────────────────────── */
+@keyframes ring-pulse {
+  0%, 100% { box-shadow: 0 0 0 4px rgba(163,163,163,0.15), 0 0 20px rgba(163,163,163,0.08); }
+  50%       { box-shadow: 0 0 0 8px rgba(115,115,115,0.18), 0 0 40px rgba(115,115,115,0.10); }
+}
+.avatar-ring {
+  border: 3px solid transparent;
+  background: linear-gradient(#1a1a1a, #1a1a1a) padding-box,
+              linear-gradient(135deg, #a3a3a3, #525252) border-box;
+  animation: ring-pulse 3s ease-in-out infinite;
+}
+
+/* ─── Button ──────────────────────────────────── */
+.btn-gradient {
+  background: linear-gradient(135deg, #404040, #525252);
+  color: #f5f5f5;
+  border: none;
+  transition: all 0.3s ease;
+}
+.btn-gradient:hover {
+  background: linear-gradient(135deg, #525252, #737373);
+  box-shadow: 0 0 20px rgba(163,163,163,0.2);
+  transform: translateY(-1px);
+}
+
+/* ─── Aurora / glow blobs ─────────────────────── */
+.aurora-glow {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(80px);
+  pointer-events: none;
+}
+
+/* ─── Stat card ───────────────────────────────── */
+.stat-card {
+  background: rgba(26, 26, 26, 0.8);
+  border: 1px solid rgba(163, 163, 163, 0.12);
+  border-radius: 0.75rem;
+  padding: 1rem 1.5rem;
+  text-align: center;
+  transition: all 0.3s ease;
+}
+.stat-card:hover {
+  border-color: rgba(163, 163, 163, 0.30);
+  box-shadow: 0 0 14px rgba(163,163,163,0.08);
+}
+
+/* ─── Footer ──────────────────────────────────── */
+.footer-link { color: #737373; transition: color 0.2s ease; }
+.footer-link:hover { color: #e5e5e5; }
