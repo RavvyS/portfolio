@@ -1,0 +1,9 @@
+.git
+node_modules
+.next
+.next-admin-qa
+out
+.portfolio-data
+.env*
+*.tsbuildinfo
+.DS_Store
