@@ -7,7 +7,7 @@ import { cn } from "@/lib/utils";
 
 type FieldErrors = { name?: string; email?: string; message?: string };
 
-export function ContactForm() {
+export function ContactForm({ recipientEmail }: { recipientEmail: string }) {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isVisible, setIsVisible] = useState(false);
   const [errors, setErrors] = useState<FieldErrors>({});
@@ -15,7 +15,6 @@ export function ContactForm() {
   const [success, setSuccess] = useState(false);
   const formRef = useRef<HTMLDivElement>(null);
   const [formData, setFormData] = useState({ name: "", email: "", phone: "", message: "" });
-  const recipientEmail = "ravindusdc@gmail.com";
 
   useEffect(() => {
     const observer = new IntersectionObserver(
@@ -53,7 +52,6 @@ export function ContactForm() {
       const subject = encodeURIComponent(`New enquiry from ${formData.name}`);
       const body = encodeURIComponent(`Name: ${formData.name}\nEmail: ${formData.email}\nPhone: ${formData.phone || "Not provided"}\n\nMessage:\n${formData.message}`);
       window.location.href = `mailto:${recipientEmail}?subject=${subject}&body=${body}`;
-      setFormData({ name: "", email: "", phone: "", message: "" });
       setSuccess(true);
     } catch {
       setServerError("Could not open your mail app. Please email directly.");
@@ -74,7 +72,7 @@ export function ContactForm() {
         {success && (
           <div className="mb-6 p-4 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-sm flex items-center gap-2">
             <Rocket className="h-4 w-4 flex-shrink-0" />
-            Your mail app opened with the message. Sent! 🚀
+            Finish sending the message in your mail app. You can copy your message below if it doesn’t open.
           </div>
         )}
         {serverError && (
@@ -140,7 +138,7 @@ export function ContactForm() {
           <button type="submit" disabled={isSubmitting}
             className="w-full py-3 rounded-xl btn-gradient font-semibold text-sm flex items-center justify-center gap-2 disabled:opacity-60 disabled:cursor-not-allowed">
             <Rocket className="h-4 w-4" />
-            {isSubmitting ? "Opening mail app..." : "Send Message"}
+            {isSubmitting ? "Opening mail app..." : "Open mail app"}
           </button>
         </form>
       </div>

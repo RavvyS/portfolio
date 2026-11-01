@@ -1,0 +1,485 @@
+{
+  "profile": {
+    "name": "Ravindu S. Hemachandra",
+    "greeting": "Hi, I’m Ravindu.",
+    "headline": "Thoughtful code.",
+    "headlineAccent": "Useful experiences.",
+    "role": "Associate Software Engineer",
+    "company": "Team Collaboro",
+    "bio": "I turn ideas into web and mobile applications that make everyday things a little easier. I enjoy connecting thoughtful interfaces with reliable APIs and data.",
+    "bioMore": "Curious by nature, I’m always exploring how things work — from machine learning and data pipelines to the systems that bring it all together.",
+    "location": "Kelaniya, Sri Lanka",
+    "education": "SLIIT · Software Engineering",
+    "portrait": "/ravindu-portrait.jpg",
+    "cv": "/Ravindu_Hemachandra.pdf",
+    "github": "https://github.com/RavvyS",
+    "linkedin": "https://www.linkedin.com/in/ravindu-s-hemachandra-ba750425a/",
+    "medium": "https://medium.com/@ravindusdc",
+    "email": "ravindusdc@gmail.com",
+    "website": "https://ravindu.pearlwavelabs.com/",
+    "contactIntro": "Open to engineering opportunities and thoughtful collaborations. Let’s build something great together!"
+  },
+  "projects": [
+    {
+      "title": "PetHomez V2 — Pet Adoption & Shelter Management",
+      "description": "A full-stack pet adoption ecosystem for adopters, fosterers, shelter staff, and administrators. Features geolocation-based discovery, adoption applications, document verification, shelter dashboards, real-time messaging, meet-and-greet scheduling, health records, feeding logs, moderation, and analytics.",
+      "tech": [
+        "React Native",
+        "Expo",
+        "Expo Router",
+        "TypeScript",
+        "Next.js",
+        "Tailwind CSS",
+        "Supabase",
+        "PostgreSQL",
+        "PostGIS",
+        "Row-Level Security",
+        "Jest",
+        "Vercel"
+      ],
+      "status": "completed",
+      "github": "https://github.com/RavvyS/PetHomezV2",
+      "medium": null,
+      "emoji": "🐾",
+      "featured": true
+    },
+    {
+      "title": "MediCare Smart Healthcare Platform",
+      "description": "A healthcare appointment and telemedicine platform built with microservices. Supports patient, doctor, and administrator workflows, JWT authentication, doctor verification, booking and slot validation, prescriptions, medical records, payment initialization, AI symptom guidance, notifications, and Jitsi video consultations.",
+      "tech": [
+        "React",
+        "Vite",
+        "Java 21",
+        "Spring Boot",
+        "Spring Security",
+        "Spring Data JPA",
+        "JWT",
+        "PostgreSQL",
+        "Docker",
+        "Kubernetes",
+        "Jitsi Meet",
+        "Maven"
+      ],
+      "status": "completed",
+      "github": "https://github.com/RavvyS/Healthcare-platform",
+      "medium": null,
+      "emoji": "🩺",
+      "featured": true
+    },
+    {
+      "title": "ETL Pipeline",
+      "description": "A data pipeline that extracts weather data from a public API, transforms it (cleaning + aggregations), and loads it into a PostgreSQL database — orchestrated with Apache Airflow.",
+      "tech": [
+        "Python",
+        "Apache Airflow",
+        "PostgreSQL",
+        "Pandas"
+      ],
+      "status": "completed",
+      "github": "https://github.com/RavvyS/ETL-Pipeline",
+      "medium": "https://medium.com/@ravindusdc/etl-pipeline-c5567e7c77b3",
+      "emoji": "🔄",
+      "featured": true
+    },
+    {
+      "title": "Weather Prediction Using Ridge Regression",
+      "description": "An end-to-end ML project that predicts next-day weather using historical data. Includes data cleaning, feature engineering, Ridge Regression training, and backtesting to evaluate accuracy.",
+      "tech": [
+        "Python",
+        "Jupyter Notebook",
+        "scikit-learn",
+        "Pandas",
+        "Matplotlib"
+      ],
+      "status": "completed",
+      "github": "https://github.com/RavvyS/WeatherPredictLive-ML",
+      "medium": "https://medium.com/@ravindusdc/weather-prediction-using-ridge-regression-ml-4f8d9f43343b",
+      "emoji": "🌦️",
+      "featured": false
+    },
+    {
+      "title": "PetHomez — Kotlin Android App",
+      "description": "A mobile app designed to make pet adoption simple and accessible. Designed the full UI in Figma, then built it into a complete functional Android app using Kotlin.",
+      "tech": [
+        "Kotlin",
+        "Android",
+        "Figma"
+      ],
+      "status": "completed",
+      "github": "https://github.com/RavvyS/PetHomez",
+      "medium": null,
+      "emoji": "🐾",
+      "featured": false
+    },
+    {
+      "title": "WildWaves — Boat Safari Trip Management",
+      "description": "A Madu River tourism and reservation platform with customer registration, travel packages, bookings, administrator and manager dashboards, payment information, and feedback collection.",
+      "tech": [
+        "PHP",
+        "MySQL",
+        "MariaDB",
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "Bootstrap",
+        "XAMPP"
+      ],
+      "status": "completed",
+      "github": "https://github.com/RavvyS/BoatSafariTripManagementSYSTEM",
+      "medium": null,
+      "emoji": "⛵",
+      "featured": false
+    },
+    {
+      "title": "MovieAPI",
+      "description": "A movie search and favorites app — fetch the newest releases, view movie details, and manage a personal favorites list using a public movie API.",
+      "tech": [
+        "JavaScript",
+        "HTML",
+        "CSS"
+      ],
+      "status": "completed",
+      "github": "https://github.com/RavvyS/MovieAPI",
+      "medium": null,
+      "emoji": "🎬",
+      "featured": false
+    },
+    {
+      "title": "Online Vehicle Service & Fuel Station Management",
+      "description": "A vehicle services platform for service appointments, fuel bookings, car rentals, payments, customer registrations, feedback, and booking confirmations, with dedicated customer and administrator workflows.",
+      "tech": [
+        "Java",
+        "JSP",
+        "Servlets",
+        "JDBC",
+        "MySQL",
+        "Apache Tomcat",
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "JSTL"
+      ],
+      "status": "completed",
+      "github": "https://github.com/RavvyS/Online-Vehicle-Service-and-Fuel-Station-Management-System",
+      "medium": null,
+      "emoji": "⛽",
+      "featured": false
+    },
+    {
+      "title": "BrewBean Coffee Shop Platform",
+      "description": "A responsive coffee-shop platform with branded landing pages, menu browsing, interactive forms, QR-code functionality, and customer notifications. Built with reusable components and modern state and form management.",
+      "tech": [
+        "Next.js",
+        "React",
+        "TypeScript",
+        "Tailwind CSS",
+        "Supabase",
+        "Zustand",
+        "React Hook Form",
+        "Zod",
+        "EmailJS",
+        "QRCode"
+      ],
+      "status": "completed",
+      "github": "https://github.com/RavvyS/coffeeshop-project",
+      "medium": null,
+      "emoji": "☕",
+      "featured": false
+    },
+    {
+      "title": "Booksnest — Digital Learning & Library Platform",
+      "description": "A digital library for readers, authors, and librarians with role-based access, librarian moderation, borrowing and waitlists, secure PDF streaming, bookmarks, comments, categories, email notifications, password recovery, and Google Books integration.",
+      "tech": [
+        "React",
+        "Vite",
+        "JavaScript",
+        "Material UI",
+        "Tailwind CSS",
+        "Node.js",
+        "Express.js",
+        "MongoDB",
+        "JWT",
+        "Cloudinary",
+        "Nodemailer",
+        "Google Books API",
+        "Playwright"
+      ],
+      "status": "completed",
+      "github": "https://github.com/RavvyS/Booksnest",
+      "medium": null,
+      "emoji": "📚",
+      "featured": false
+    },
+    {
+      "title": "WasteWise — AI-Powered Waste Management",
+      "description": "A mobile sustainability app for tracking recycling, identifying recyclable objects, and locating recycling centers. Includes an AI chatbot, camera-based waste detection, learning content, quizzes, achievements, and administrative tools for users, articles, centers, and inquiries.",
+      "tech": [
+        "React Native",
+        "Expo",
+        "React Navigation",
+        "Node.js",
+        "Express.js",
+        "PostgreSQL",
+        "Drizzle ORM",
+        "JWT",
+        "Google Gemini API",
+        "Google Maps API",
+        "Vercel"
+      ],
+      "status": "completed",
+      "github": "https://github.com/RavvyS/wastewise_V2",
+      "medium": null,
+      "emoji": "♻️",
+      "featured": false
+    },
+    {
+      "title": "Workforce Management System",
+      "description": "A full-stack workforce management solution for employee operations, user access, administrative workflows, dashboard reporting, and workforce records. Includes authentication, data visualization, file handling, email communication, and responsive management interfaces.",
+      "tech": [
+        "React",
+        "JavaScript",
+        "React Router",
+        "Redux Toolkit",
+        "Material UI",
+        "Bootstrap",
+        "Node.js",
+        "Express.js",
+        "MongoDB",
+        "JWT",
+        "Cloudinary",
+        "Nodemailer",
+        "Chart.js",
+        "Recharts",
+        "jsPDF"
+      ],
+      "status": "completed",
+      "github": "https://github.com/RavvyS/workForceManagementSystem",
+      "medium": null,
+      "emoji": "👥",
+      "featured": false
+    }
+  ],
+  "timeline": [
+    {
+      "period": "Mar 2026 — Present",
+      "title": "Associate Software Engineer",
+      "org": "Team Collaboro Pvt Ltd",
+      "location": null,
+      "description": "Develop and maintain full-stack features using React, Next.js, Node.js, and SQL with Dapper ORM in an agile team. Contribute to testing, pull request reviews, and CI/CD automation. Work with clients to translate business requirements into technical specifications and maintainable features.",
+      "type": "job",
+      "current": true
+    },
+    {
+      "period": "Oct 2025 — Mar 2026",
+      "title": "Software Engineer Intern",
+      "org": "OneData Software Solutions",
+      "location": null,
+      "description": "Developed application features using .NET Core and React within structured sprint cycles. Investigated defects through debugging, testing, and QA reviews, working with REST APIs and collaborative Git workflows. Gained practical exposure to API management using the WSO2 Developer Platform.",
+      "type": "job",
+      "current": false
+    },
+    {
+      "period": "Oct 2025 — Jan 2026",
+      "title": "Data Analyst",
+      "org": "Insighture",
+      "location": null,
+      "description": "Automated data cleaning, transformation, and reporting using Python and SQL. Built Power BI and Microsoft Fabric dashboards for non-technical stakeholders.",
+      "type": "job",
+      "current": false
+    },
+    {
+      "period": "Feb 2023 — Feb 2027",
+      "title": "BSc (Hons) in Software Engineering",
+      "org": "Sri Lanka Institute of Information Technology (SLIIT)",
+      "location": "Malabe, Sri Lanka",
+      "description": "Studying software engineering, databases, networking, data structures, and computer science fundamentals. Active contributor to the MS Club of SLIIT — published a technical article through the club's Medium publication.",
+      "type": "education",
+      "current": false
+    }
+  ],
+  "skills": [
+    {
+      "label": "Python",
+      "emoji": "🐍",
+      "category": "Languages"
+    },
+    {
+      "label": "Java",
+      "emoji": "☕",
+      "category": "Languages"
+    },
+    {
+      "label": "JavaScript",
+      "emoji": "⚡",
+      "category": "Languages"
+    },
+    {
+      "label": "Kotlin",
+      "emoji": "🟣",
+      "category": "Languages"
+    },
+    {
+      "label": "PHP",
+      "emoji": "🐘",
+      "category": "Languages"
+    },
+    {
+      "label": "SQL",
+      "emoji": "🗄️",
+      "category": "Languages"
+    },
+    {
+      "label": "Pandas",
+      "emoji": "🐼",
+      "category": "Data & ML"
+    },
+    {
+      "label": "scikit-learn",
+      "emoji": "🤖",
+      "category": "Data & ML"
+    },
+    {
+      "label": "Ridge Regression",
+      "emoji": "📈",
+      "category": "Data & ML"
+    },
+    {
+      "label": "Feature Eng.",
+      "emoji": "🔬",
+      "category": "Data & ML"
+    },
+    {
+      "label": "Jupyter",
+      "emoji": "📓",
+      "category": "Data & ML"
+    },
+    {
+      "label": "Apache Airflow",
+      "emoji": "🌊",
+      "category": "Data Eng."
+    },
+    {
+      "label": "PostgreSQL",
+      "emoji": "🐘",
+      "category": "Data Eng."
+    },
+    {
+      "label": "ETL Pipelines",
+      "emoji": "🔄",
+      "category": "Data Eng."
+    },
+    {
+      "label": "Docker",
+      "emoji": "🐳",
+      "category": "DevOps"
+    },
+    {
+      "label": "Jenkins",
+      "emoji": "🤵",
+      "category": "DevOps"
+    },
+    {
+      "label": "CI/CD",
+      "emoji": "♾️",
+      "category": "DevOps"
+    },
+    {
+      "label": "Git",
+      "emoji": "🌿",
+      "category": "DevOps"
+    },
+    {
+      "label": "Blue Ocean",
+      "emoji": "🌊",
+      "category": "DevOps"
+    },
+    {
+      "label": "React",
+      "emoji": "⚛️",
+      "category": "Web"
+    },
+    {
+      "label": "Next.js",
+      "emoji": "▲",
+      "category": "Web"
+    },
+    {
+      "label": "HTML/CSS",
+      "emoji": "🎨",
+      "category": "Web"
+    },
+    {
+      "label": "REST APIs",
+      "emoji": "🔗",
+      "category": "Web"
+    },
+    {
+      "label": "Kotlin Android",
+      "emoji": "📱",
+      "category": "Mobile"
+    },
+    {
+      "label": "Figma",
+      "emoji": "🖌️",
+      "category": "Mobile"
+    }
+  ],
+  "articles": [
+    {
+      "title": "Security Doesn't Have to Be Scary",
+      "description": "A rundown of the 10 most common ways applications get hacked, and how to defend against them.",
+      "url": "https://medium.com/@ravindusdc/security-doesnt-have-to-be-scary-think-of-these-as-the-10-most-common-ways-apps-get-hacked-and-how-77ac35d45722",
+      "tag": "Security",
+      "emoji": "🔐"
+    },
+    {
+      "title": "Multiple GitHub Accounts with SSH on macOS",
+      "description": "Configure separate personal and work GitHub accounts on one Mac using SSH keys.",
+      "url": "https://medium.com/@ravindusdc/multiple-github-accounts-with-ssh-on-macos-d26a3d80f314",
+      "tag": "DevOps",
+      "emoji": "🔑"
+    },
+    {
+      "title": "Python vs Go: Choosing the Right Language",
+      "description": "A practical comparison of the two languages — published via MS Club of SLIIT.",
+      "url": "https://medium.com/ms-club-of-sliit/python-vs-go-choosing-the-right-language-for-your-future-e523d368f854",
+      "tag": "Languages",
+      "emoji": "🐍"
+    },
+    {
+      "title": "CI Pipelines with Jenkins",
+      "description": "Pipeline as Code, Blue Ocean, Git branching models, and Docker integration.",
+      "url": "https://medium.com/@ravindusdc/ci-pipelines-with-jenkins-pipeline-as-code-blue-ocean-git-branching-models-docker-integration-8891901f50be",
+      "tag": "DevOps",
+      "emoji": "♾️"
+    },
+    {
+      "title": "What is Docker? | Why??",
+      "description": "An intro to Docker and why it matters for modern development workflows.",
+      "url": "https://medium.com/@ravindusdc/what-is-docker-why-ddb992be10ff",
+      "tag": "DevOps",
+      "emoji": "🐳"
+    },
+    {
+      "title": "Weather Prediction Using Ridge Regression",
+      "description": "Companion write-up to the ML project — data cleaning, feature engineering, backtesting.",
+      "url": "https://medium.com/@ravindusdc/weather-prediction-using-ridge-regression-ml-4f8d9f43343b",
+      "tag": "ML",
+      "emoji": "🌦️"
+    },
+    {
+      "title": "ETL Pipeline",
+      "description": "Companion article to the ETL project — extract, transform, load with Airflow & PostgreSQL.",
+      "url": "https://medium.com/@ravindusdc/etl-pipeline-c5567e7c77b3",
+      "tag": "Data Eng.",
+      "emoji": "🔄"
+    },
+    {
+      "title": "Docker Desktop Issue on macOS",
+      "description": "A troubleshooting deep-dive on a Docker Desktop update issue on macOS.",
+      "url": "https://medium.com/@ravindusdc/docker-desktop-issue-on-macos-6b4097892264",
+      "tag": "DevOps",
+      "emoji": "🛠️"
+    }
+  ]
+}

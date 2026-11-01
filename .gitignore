@@ -25,3 +25,7 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+# Local admin content (never used on Vercel)
+.portfolio-data/
+
+.next-admin-qa/

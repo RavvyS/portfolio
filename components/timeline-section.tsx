@@ -1,19 +1,10 @@
 "use client";
 
 import { useRef, useEffect, useState } from "react";
+import type { CareerEntry } from "@/lib/portfolio-schema";
 import { cn } from "@/lib/utils";
 
-const TIMELINE = [
-  {
-    period: "2022 — Present",
-    title: "BSc (Hons) in Information Technology",
-    org: "Sri Lanka Institute of Information Technology (SLIIT)",
-    location: "Malabe, Sri Lanka",
-    description:
-      "Studying software engineering, databases, networking, data structures, and computer science fundamentals. Active contributor to the MS Club of SLIIT — published a technical article through the club's Medium publication.",
-    type: "education",
-  },
-];
+
 
 const TYPE_META: Record<string, { gradient: string; dot: string; label: string }> = {
   education: {
@@ -28,7 +19,7 @@ const TYPE_META: Record<string, { gradient: string; dot: string; label: string }
   },
 };
 
-export function TimelineSection() {
+export function TimelineSection({ timeline, email }: { timeline: CareerEntry[]; email: string }) {
   const sectionRef = useRef<HTMLDivElement>(null);
   const [visible, setVisible] = useState(false);
 
@@ -42,7 +33,7 @@ export function TimelineSection() {
   }, []);
 
   return (
-    <section id="timeline" className="py-24" style={{ background: "#0c0c0c" }}>
+    <section id="timeline" className="py-24" style={{ background: "var(--bg-0)" }}>
       <div className="container mx-auto px-4">
         <div
           ref={sectionRef}
@@ -57,7 +48,7 @@ export function TimelineSection() {
               Background
             </span>
             <h2 className="mt-2 text-3xl md:text-4xl font-bold font-heading text-white">
-              Education &amp; Experience
+              Experience &amp; Education
             </h2>
             <div className="mt-3 mx-auto w-16 h-0.5 bg-gradient-to-r from-gray-500 to-gray-400 rounded-full" />
           </div>
@@ -70,7 +61,7 @@ export function TimelineSection() {
             />
 
             <div className="space-y-8">
-              {TIMELINE.map((item, i) => {
+              {timeline.map((item, i) => {
                 const meta = TYPE_META[item.type];
                 return (
                   <div
@@ -86,17 +77,19 @@ export function TimelineSection() {
                       <div className={cn("timeline-dot flex-shrink-0", meta.dot)} />
                     </div>
 
-                    <div className="project-card flex-1 ml-2">
+                    <div className={cn("project-card flex-1 ml-2", item.current && "current-role")}>
                       <div className="flex flex-wrap items-center gap-2 mb-3">
                         <span className={cn("text-xs font-semibold px-2.5 py-0.5 rounded-full bg-gradient-to-r text-white", meta.gradient)}>
-                          {meta.label}
+                          {item.current ? "💼 Current role" : meta.label}
                         </span>
                         <span className="text-xs text-gray-400 font-mono">{item.period}</span>
                       </div>
                       <h3 className="text-base font-semibold text-white font-heading mb-0.5">{item.title}</h3>
                       <p className="text-sm text-gray-400 mb-1">{item.org}</p>
-                      <p className="text-xs text-gray-500 flex items-center gap-1 mb-3">📍 {item.location}</p>
-                      <p className="text-sm text-gray-400 leading-relaxed">{item.description}</p>
+                      {item.location && (
+                        <p className="text-xs text-gray-500 flex items-center gap-1 mb-3">📍 {item.location}</p>
+                      )}
+                      <ul className="list-disc pl-5 space-y-2 mt-4 text-sm text-gray-300 leading-relaxed">{item.description.split(/\. (?=[A-Z])/).map((point) => <li key={point}>{point.replace(/\.$/, "")}.</li>)}</ul>
                     </div>
                   </div>
                 );
@@ -107,7 +100,7 @@ export function TimelineSection() {
                 className="flex gap-6"
                 style={{
                   opacity: visible ? 1 : 0,
-                  transition: `opacity 0.6s ease ${TIMELINE.length * 120}ms`,
+                  transition: `opacity 0.6s ease ${timeline.length * 120}ms`,
                 }}
               >
                 <div className="flex flex-col items-center pt-1.5">
@@ -116,8 +109,8 @@ export function TimelineSection() {
                 <div className="ml-2 project-card flex-1 flex items-center gap-3" style={{ borderStyle: "dashed", borderColor: "rgba(100,116,139,0.2)" }}>
                   <span className="text-lg">🚀</span>
                   <p className="text-sm text-gray-400 italic">
-                    Next chapter — actively seeking internship &amp; full-time opportunities.{" "}
-                    <a href="mailto:ravindusdc@gmail.com" className="text-gray-300 hover:underline not-italic">
+                    Have a project or an engineering opportunity in mind?{" "}
+                    <a href={`mailto:${email}`} className="text-gray-300 hover:underline not-italic">
                       Let's connect →
                     </a>
                   </p>

@@ -1,39 +1,14 @@
 "use client";
 
 import { useRef, useEffect, useState } from "react";
+import type { Skill } from "@/lib/portfolio-schema";
 import { cn } from "@/lib/utils";
 
-const SKILLS = [
-  { label: "Python",         emoji: "🐍", category: "Languages" },
-  { label: "Java",           emoji: "☕", category: "Languages" },
-  { label: "JavaScript",     emoji: "⚡", category: "Languages" },
-  { label: "Kotlin",         emoji: "🟣", category: "Languages" },
-  { label: "PHP",            emoji: "🐘", category: "Languages" },
-  { label: "SQL",            emoji: "🗄️", category: "Languages" },
-  { label: "Pandas",         emoji: "🐼", category: "Data & ML" },
-  { label: "scikit-learn",   emoji: "🤖", category: "Data & ML" },
-  { label: "Ridge Regression",emoji: "📈", category: "Data & ML" },
-  { label: "Feature Eng.",   emoji: "🔬", category: "Data & ML" },
-  { label: "Jupyter",        emoji: "📓", category: "Data & ML" },
-  { label: "Apache Airflow", emoji: "🌊", category: "Data Eng." },
-  { label: "PostgreSQL",     emoji: "🐘", category: "Data Eng." },
-  { label: "ETL Pipelines",  emoji: "🔄", category: "Data Eng." },
-  { label: "Docker",         emoji: "🐳", category: "DevOps" },
-  { label: "Jenkins",        emoji: "🤵", category: "DevOps" },
-  { label: "CI/CD",          emoji: "♾️",  category: "DevOps" },
-  { label: "Git",            emoji: "🌿", category: "DevOps" },
-  { label: "Blue Ocean",     emoji: "🌊", category: "DevOps" },
-  { label: "React",          emoji: "⚛️",  category: "Web" },
-  { label: "Next.js",        emoji: "▲",  category: "Web" },
-  { label: "HTML/CSS",       emoji: "🎨", category: "Web" },
-  { label: "REST APIs",      emoji: "🔗", category: "Web" },
-  { label: "Kotlin Android", emoji: "📱", category: "Mobile" },
-  { label: "Figma",          emoji: "🖌️", category: "Mobile" },
-];
 
-const CATEGORIES = ["All", "Languages", "Data & ML", "Data Eng.", "DevOps", "Web", "Mobile"];
 
-export function SkillsSection() {
+
+
+export function SkillsSection({ skills }: { skills: Skill[] }) {
   const sectionRef = useRef<HTMLDivElement>(null);
   const [visible, setVisible] = useState(false);
   const [active, setActive] = useState("All");
@@ -47,10 +22,11 @@ export function SkillsSection() {
     return () => observer.disconnect();
   }, []);
 
-  const filtered = active === "All" ? SKILLS : SKILLS.filter((s) => s.category === active);
+  const categories = ["All", ...new Set(skills.map(s => s.category))];
+  const filtered = active === "All" ? skills : skills.filter((s) => s.category === active);
 
   return (
-    <section id="skills" className="py-24" style={{ background: "#131313" }}>
+    <section id="skills" className="py-24" style={{ background: "var(--bg-1)" }}>
       <div className="container mx-auto px-4">
         <div
           ref={sectionRef}
@@ -72,7 +48,7 @@ export function SkillsSection() {
 
           {/* Category filter */}
           <div className="flex flex-wrap justify-center gap-2 mb-10">
-            {CATEGORIES.map((cat) => (
+            {categories.map((cat) => (
               <button
                 key={cat}
                 onClick={() => setActive(cat)}

@@ -79,7 +79,7 @@ ${message}
     console.error("Error in sendEmail:", error)
     if (error instanceof z.ZodError) {
       // Handle validation errors
-      const fieldErrors = error.errors.reduce(
+      const fieldErrors = error.issues.reduce(
         (acc, curr) => {
           const field = curr.path[0] as string
           acc[field] = curr.message

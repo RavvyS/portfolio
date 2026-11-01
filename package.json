@@ -7,7 +7,10 @@
     "build": "next build",
     "start": "next start",
     "lint": "next lint",
-    "test": "jest"
+    "test": "jest",
+    "typecheck": "tsc --noEmit",
+    "test:admin": "node --test tests/admin.test.cjs",
+    "test:admin:integration": "node scripts/test-admin-integration.cjs"
   },
   "dependencies": {
     "@hookform/resolvers": "^3.9.1",
@@ -46,6 +49,7 @@
     "date-fns": "4.1.0",
     "embla-carousel-react": "8.5.1",
     "input-otp": "1.4.1",
+    "ioredis": "^6.0.0",
     "lucide-react": "^0.454.0",
     "next": "^16.2.10",
     "next-themes": "^0.4.4",

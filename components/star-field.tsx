@@ -18,7 +18,7 @@ interface StarFieldProps {
 export function StarField({ blurAmount = 0 }: StarFieldProps) {
   const canvasRef = useRef<HTMLCanvasElement>(null)
   const starsRef = useRef<Star[]>([])
-  const animationRef = useRef<number>()
+  const animationRef = useRef<number | undefined>(undefined)
   const lastWidthRef = useRef<number>(0)
   const lastHeightRef = useRef<number>(0)
   const initialHeightRef = useRef<number>(0)
