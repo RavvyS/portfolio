@@ -2,7 +2,7 @@
 import { cells, type GlyphName } from "./glyphs"
 
 const ORDER: GlyphName[] = ["hi", "paw", "heart", "sun", "bars", "bin", "book", "boat"]
-const CHANGE_EVERY = 6000 // milliseconds between pictures, including about 2 seconds of moving
+const CHANGE_EVERY = 4000 // milliseconds between pictures, including about 2 seconds of moving
 const SPLIT = 3 // each picture cell is drawn as SPLIT x SPLIT dots
 
 type Dot = { x: number; y: number; vx: number; vy: number; tx: number; ty: number; red: boolean; wait: number }
