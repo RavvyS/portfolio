@@ -7,6 +7,8 @@ export const me = {
   github: "https://github.com/RavvyS",
   linkedin: "https://www.linkedin.com/in/ravindu-s-hemachandra-ba750425a/",
   medium: "https://medium.com/@ravindusdc",
+  cv: "/Ravindu_Hemachandra.pdf",
+  photo: "/ravindu-portrait.jpg",
 }
 
 export type Project = {
@@ -21,6 +23,22 @@ export type Project = {
 
 export const projects: Project[] = [
   {
+    glyph: "paw",
+    title: "Find a pet a home",
+    name: "PetHomez V2",
+    text: "Search for pets near you, apply to adopt, and chat with the shelter. Shelter staff get their own tools for health records, visits and feeding.",
+    tools: "React Native, Next.js, Supabase, PostgreSQL",
+    code: "https://github.com/RavvyS/PetHomezV2",
+  },
+  {
+    glyph: "heart",
+    title: "See a doctor from the sofa",
+    name: "MediCare",
+    text: "Book a doctor, talk by video, and keep your prescriptions and records in one place.",
+    tools: "React, Java, Spring Boot, Docker, Kubernetes",
+    code: "https://github.com/RavvyS/Healthcare-platform",
+  },
+  {
     glyph: "sun",
     title: "Will it be hot tomorrow?",
     name: "Weather Prediction",
@@ -33,42 +51,73 @@ export const projects: Project[] = [
     glyph: "bars",
     title: "Weather data that tidies itself",
     name: "ETL Pipeline",
-    text: "It picks up raw weather data, cleans it, and puts it away neatly in a database. Each step starts when the last one is done.",
+    text: "It picks up raw weather data, cleans it, and puts it away neatly in a database.",
     tools: "Python, Airflow, PostgreSQL",
     code: "https://github.com/RavvyS/ETL-Pipeline",
     story: "https://medium.com/@ravindusdc/etl-pipeline-c5567e7c77b3",
   },
   {
-    glyph: "paw",
-    title: "Find a pet a home",
-    name: "PetHomez",
-    text: "An Android app that makes adopting a pet simple. I drew every screen first, then built the whole thing.",
-    tools: "Kotlin, Android, Figma",
-    code: "https://github.com/RavvyS/PetHomez",
+    glyph: "bin",
+    title: "Which bin does this go in?",
+    name: "WasteWise",
+    text: "Point your camera at something, find out if it can be recycled, and see where to take it.",
+    tools: "React Native, Node.js, PostgreSQL, Gemini",
+    code: "https://github.com/RavvyS/wastewise_V2",
+  },
+  {
+    glyph: "book",
+    title: "A library in your pocket",
+    name: "Booksnest",
+    text: "Borrow books, join the waiting list, and pick up where you left off. Librarians keep an eye on what goes in.",
+    tools: "React, Node.js, MongoDB, Playwright",
+    code: "https://github.com/RavvyS/Booksnest",
   },
   {
     glyph: "boat",
     title: "Book a boat safari",
-    name: "Boat Safari Trip Management",
-    text: "One place for a boat safari business to plan trips, take bookings and run the day.",
-    tools: "PHP, JavaScript, SQL",
+    name: "WildWaves",
+    text: "Pick a Madu River trip, book it, and say how it went. The people running it get their own dashboard.",
+    tools: "PHP, MySQL, JavaScript",
     code: "https://github.com/RavvyS/BoatSafariTripManagementSYSTEM",
   },
+]
+
+export const moreProjects = [
+  { name: "BrewBean coffee shop", url: "https://github.com/RavvyS/coffeeshop-project" },
+  { name: "Workforce Management", url: "https://github.com/RavvyS/workForceManagementSystem" },
+  { name: "Vehicle Service and Fuel Station", url: "https://github.com/RavvyS/Online-Vehicle-Service-and-Fuel-Station-Management-System" },
+  { name: "PetHomez for Android", url: "https://github.com/RavvyS/PetHomez" },
+  { name: "MovieAPI", url: "https://github.com/RavvyS/MovieAPI" },
+]
+
+export const work = [
   {
-    glyph: "film",
-    title: "What are we watching?",
-    name: "MovieAPI",
-    text: "Look up a film, see what’s new, and keep a list of the ones you love.",
-    tools: "JavaScript, HTML, CSS",
-    code: "https://github.com/RavvyS/MovieAPI",
+    when: "March 2026 to now",
+    title: "Associate Software Engineer",
+    place: "Team Collaboro",
+    text: "I build and look after web features, from the button you press to the data behind it. I also talk with clients to work out what they really need.",
+    tools: "React, Next.js, Node.js, SQL",
   },
   {
-    glyph: "pump",
-    title: "Keep the fuel station moving",
-    name: "Vehicle Service and Fuel Station System",
-    text: "Service bookings, bills and fuel, all looked after in one place.",
-    tools: "Java, JavaScript, MySQL",
-    code: "https://github.com/RavvyS/Online-Vehicle-Service-and-Fuel-Station-Management-System",
+    when: "October 2025 to March 2026",
+    title: "Software Engineer Intern",
+    place: "OneData Software Solutions",
+    text: "I built app features, hunted down bugs, and learned how a team gets work out in short rounds.",
+    tools: ".NET Core, React, REST APIs, WSO2",
+  },
+  {
+    when: "October 2025 to January 2026",
+    title: "Data Analyst",
+    place: "Insighture",
+    text: "I made the data clean-up run by itself, then built dashboards that anyone could read.",
+    tools: "Python, SQL, Power BI, Microsoft Fabric",
+  },
+  {
+    when: "February 2023 to February 2027",
+    title: "BSc (Hons) in Software Engineering",
+    place: "SLIIT",
+    text: "The studying part. I also wrote for the MS Club while I was at it.",
+    tools: "",
   },
 ]
 
@@ -80,8 +129,8 @@ export const help = [
   },
   {
     title: "Build the thing",
-    text: "Websites and Android apps, from the first sketch to buttons that work.",
-    tools: "React, Next.js, JavaScript, Kotlin, Java, PHP, Figma",
+    text: "Websites and phone apps, from the first sketch to buttons that work.",
+    tools: "React, React Native, Next.js, Node.js, Java, Kotlin, Figma",
   },
   {
     title: "Get it out the door",

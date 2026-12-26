@@ -1,7 +1,7 @@
 // The moving dots at the top of the page: scattered first, then tidy.
 import { cells, type GlyphName } from "./glyphs"
 
-const ORDER: GlyphName[] = ["hi", "sun", "bars", "paw", "boat", "film", "pump"]
+const ORDER: GlyphName[] = ["hi", "paw", "heart", "sun", "bars", "bin", "book", "boat"]
 const SPLIT = 3 // each picture cell is drawn as SPLIT x SPLIT dots
 
 type Dot = { x: number; y: number; vx: number; vy: number; tx: number; ty: number; red: boolean; wait: number }

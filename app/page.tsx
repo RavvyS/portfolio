@@ -1,7 +1,7 @@
 import { CopyEmail } from "@/components/copy-email"
 import { Glyph } from "@/components/glyph"
 import { Hero } from "@/components/hero"
-import { help, me, notes, projects } from "@/lib/content"
+import { help, me, moreProjects, notes, projects, work } from "@/lib/content"
 
 export default function Home() {
   return (
@@ -12,6 +12,7 @@ export default function Home() {
           <a className="name" href="#home">{me.name}</a>
           <nav aria-label="Main">
             <a href="#made">Things I made</a>
+            <a href="#work">Work</a>
             <a href="#notes">Notes</a>
             <a href="#hi">Say hi</a>
           </nav>
@@ -22,12 +23,12 @@ export default function Home() {
         <Hero>
           <h1>I make messy things make sense.</h1>
           <p>
-            Hi, I’m Ravindu. I build apps, websites, and the quiet bits behind them that keep data tidy. I’m studying
-            IT in Sri Lanka and looking for a team to join.
+            Hi, I’m Ravindu. I build apps, websites, and the quiet bits behind them that keep data tidy. Right now
+            I’m an Associate Software Engineer at Team Collaboro.
           </p>
           <div className="actions">
             <a className="button" href="#made">See what I made</a>
-            <a className="quiet" href="#hi">Say hi</a>
+            <a className="quiet" href={me.cv} target="_blank" rel="noopener noreferrer">Read my CV</a>
           </div>
         </Hero>
 
@@ -58,8 +59,12 @@ export default function Home() {
                 </li>
               ))}
             </ul>
+            <h3 className="also">Also made by me</h3>
             <p className="more">
-              <a href={me.github} target="_blank" rel="noopener noreferrer">There’s more on my GitHub</a>
+              {moreProjects.map((m) => (
+                <a key={m.name} href={m.url} target="_blank" rel="noopener noreferrer">{m.name}</a>
+              ))}
+              <a href={me.github} target="_blank" rel="noopener noreferrer">Everything on GitHub</a>
             </p>
           </div>
         </section>
@@ -79,6 +84,27 @@ export default function Home() {
           </div>
         </section>
 
+        <section id="work" className="work">
+          <div className="wrap">
+            <h2>Where I’ve been</h2>
+            <ul>
+              {work.map((w) => (
+                <li key={w.place}>
+                  <p className="when">{w.when}</p>
+                  <div>
+                    <h3>{w.title}</h3>
+                    <p className="place">{w.place}</p>
+                  </div>
+                  <div>
+                    <p>{w.text}</p>
+                    {w.tools && <p className="tools">{w.tools}</p>}
+                  </div>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+
         <section id="notes" className="notes">
           <div className="wrap notes-grid">
             <div>
@@ -87,8 +113,8 @@ export default function Home() {
                 I like taking things apart to see why they stopped working. When I figure it out, I write a note so the
                 next person has an easier day.
               </p>
-              <p>I’ve been studying for a BSc in IT at SLIIT since 2022, and I live in Kelaniya.</p>
               <p><a href={me.medium} target="_blank" rel="noopener noreferrer">All my notes on Medium</a></p>
+              <img src={me.photo} alt="Ravindu Hemachandra" loading="lazy" />
             </div>
             <ul>
               {notes.map((n) => (
@@ -107,8 +133,7 @@ export default function Home() {
           <div className="wrap">
             <h2>Got something messy?</h2>
             <p>
-              Tell me about it. I’m looking for an internship or a full-time job, and I’m always happy to talk about a
-              good problem.
+              Tell me about it. I’m open to new roles and to building something good together.
             </p>
             <a className="email" href={`mailto:${me.email}`}>{me.email}</a>
             <div className="actions">
