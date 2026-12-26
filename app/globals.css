@@ -39,10 +39,7 @@ a { color: inherit; text-underline-offset: 0.22em; text-decoration-thickness: 1.
 .hero-grid { position: relative; display: grid; grid-template-columns: 1.05fr 1fr; gap: clamp(24px, 5vw, 80px); align-items: center; min-height: min(760px, calc(100svh - 64px)); padding-block: 40px 64px; }
 .hero h1 { font-size: clamp(2.75rem, 6.4vw, 5.5rem); line-height: 0.98; letter-spacing: -0.035em; }
 .hero-words p { max-width: 34em; margin: 28px 0 32px; font-size: clamp(1.06rem, 1.5vw, 1.25rem); }
-.hero-play { display: grid; justify-items: center; gap: 28px; }
 .stage { width: 100%; height: clamp(230px, 44vh, 420px); }
-.mess { min-height: 48px; padding: 0 22px; border: 2px solid var(--ink); border-radius: 99px; background: var(--sky); color: var(--ink); font: 500 16px/1 var(--sans); cursor: pointer; }
-.mess:hover { background: var(--ink); color: var(--white); }
 
 .made { padding-block: clamp(72px, 10vw, 136px); }
 .made ul { margin-top: clamp(40px, 6vw, 80px); display: grid; gap: clamp(48px, 6vw, 80px); }

@@ -1,7 +1,8 @@
-// The moving dots at the top of the page: scattered first, then tidy.
+// The moving dots at the top of the page: scattered first, then tidy, then on to the next picture.
 import { cells, type GlyphName } from "./glyphs"
 
 const ORDER: GlyphName[] = ["hi", "paw", "heart", "sun", "bars", "bin", "book", "boat"]
+const CHANGE_EVERY = 6000 // milliseconds between pictures, including about 2 seconds of moving
 const SPLIT = 3 // each picture cell is drawn as SPLIT x SPLIT dots
 
 type Dot = { x: number; y: number; vx: number; vy: number; tx: number; ty: number; red: boolean; wait: number }
@@ -20,6 +21,7 @@ export function startDotField(canvas: HTMLCanvasElement, stage: HTMLElement, hos
   let size = 2
   let frame = 0
   let last = 0
+  let onScreen = true
   let mouse: { x: number; y: number } | null = null
 
   function aim() {
@@ -111,16 +113,16 @@ export function startDotField(canvas: HTMLCanvasElement, stage: HTMLElement, hos
     }
   }
 
-  function mess() {
+  function next() {
+    if (still.matches || !onScreen || document.hidden) return
     shape = (shape + 1) % ORDER.length
     aim()
-    if (still.matches) return settle()
     for (const d of dots) {
       const a = Math.random() * Math.PI * 2
-      const p = 4 + Math.random() * 14
+      const p = 2 + Math.random() * 6
       d.vx = Math.cos(a) * p
       d.vy = Math.sin(a) * p
-      d.wait = 22 + Math.random() * 28
+      d.wait = 12 + Math.random() * 40
     }
     wake()
   }
@@ -151,16 +153,20 @@ export function startDotField(canvas: HTMLCanvasElement, stage: HTMLElement, hos
   }
   const watch = new ResizeObserver(resize)
   watch.observe(canvas)
+  const seen = new IntersectionObserver(([e]) => {
+    onScreen = e.isIntersecting
+  })
+  seen.observe(stage)
+  const timer = setInterval(next, CHANGE_EVERY)
   host.addEventListener("pointermove", move)
   host.addEventListener("pointerleave", leave)
 
-  return {
-    mess,
-    stop() {
-      cancelAnimationFrame(frame)
-      watch.disconnect()
-      host.removeEventListener("pointermove", move)
-      host.removeEventListener("pointerleave", leave)
-    },
+  return function stop() {
+    clearInterval(timer)
+    cancelAnimationFrame(frame)
+    watch.disconnect()
+    seen.disconnect()
+    host.removeEventListener("pointermove", move)
+    host.removeEventListener("pointerleave", leave)
   }
 }
