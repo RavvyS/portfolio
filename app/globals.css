@@ -30,6 +30,7 @@ a { color: inherit; text-underline-offset: 0.22em; text-decoration-thickness: 1.
 .top .wrap { display: flex; justify-content: space-between; align-items: center; gap: 16px; min-height: 64px; }
 .top a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; }
 .top nav { display: flex; gap: clamp(16px, 3vw, 36px); }
+.top nav a { white-space: nowrap; }
 .top nav a:hover { text-decoration: underline; }
 .name { font: 600 19px/1 var(--display); letter-spacing: -0.01em; }
 
@@ -76,6 +77,7 @@ a { color: inherit; text-underline-offset: 0.22em; text-decoration-thickness: 1.
 .notes-grid { display: grid; grid-template-columns: 1fr 1.15fr; gap: 48px clamp(40px, 8vw, 120px); align-items: start; }
 .notes-grid > div p { margin-top: 20px; max-width: 32em; }
 .notes img { display: block; width: min(100%, 300px); aspect-ratio: 4 / 5; object-fit: cover; margin-top: 36px; border-radius: 20px; }
+.notes-grid > div a { display: inline-flex; align-items: center; min-height: 44px; }
 .notes li + li { border-top: 1px solid #45427a; }
 .notes li a { display: block; padding: 20px 0; text-decoration: none; }
 .notes li:first-child a { padding-top: 4px; }
@@ -86,7 +88,7 @@ a { color: inherit; text-underline-offset: 0.22em; text-decoration-thickness: 1.
 .hi { background: var(--red); padding-block: clamp(72px, 10vw, 136px) 32px; }
 .hi h2 { font-size: clamp(2.5rem, 6.4vw, 5.25rem); letter-spacing: -0.035em; }
 .hi p { margin-top: 20px; max-width: 34em; font-size: 1.15rem; }
-.email { display: inline-block; margin: 36px 0 28px; font: 600 clamp(1.45rem, 4.4vw, 3.25rem)/1.1 var(--display); letter-spacing: -0.02em; }
+.email { display: inline-block; padding-block: 10px; margin: 26px 0 18px; font: 600 clamp(1.45rem, 4.4vw, 3.25rem)/1.1 var(--display); letter-spacing: -0.02em; }
 .hi footer { margin-top: clamp(72px, 10vw, 128px); font-size: 16px; }
 
 @media (max-width: 860px) {
@@ -105,6 +107,11 @@ a { color: inherit; text-underline-offset: 0.22em; text-decoration-thickness: 1.
   .made li { grid-template-columns: 1fr; }
   .glyph { width: 104px; }
   .facts { grid-column: 1; }
+}
+@media (max-width: 359px) {
+  .top .wrap { gap: 10px; padding-inline: 14px; }
+  .top nav { gap: 11px; font-size: 15px; }
+  .name::after { font-size: 17px; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
