@@ -1,7 +1,7 @@
 // The moving dots at the top of the page: scattered first, then tidy, then on to the next picture.
 import { cells, type GlyphName } from "./glyphs"
 
-const ORDER: GlyphName[] = ["hi", "paw", "heart", "sun", "bars", "bin", "book", "boat"]
+const ORDER: GlyphName[] = ["hi", "paw", "cup", "sun", "bars", "pin", "heart", "panel", "bin", "book", "boat"]
 const CHANGE_EVERY = 4000 // milliseconds between pictures, including about 2 seconds of moving
 const SPLIT = 3 // each picture cell is drawn as SPLIT x SPLIT dots
 

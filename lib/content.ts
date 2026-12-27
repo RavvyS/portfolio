@@ -17,26 +17,26 @@ export type Project = {
   name: string
   text: string
   tools: string
-  code: string
+  team?: string
+  code?: string
   story?: string
 }
 
-export const projects: Project[] = [
+// Projects Ravindu built alone
+export const solo: Project[] = [
   {
     glyph: "paw",
     title: "Find a pet a home",
     name: "PetHomez V2",
     text: "Search for pets near you, apply to adopt, and chat with the shelter. Shelter staff get their own tools for health records, visits and feeding.",
     tools: "React Native, Next.js, Supabase, PostgreSQL",
-    code: "https://github.com/RavvyS/PetHomezV2",
   },
   {
-    glyph: "heart",
-    title: "See a doctor from the sofa",
-    name: "MediCare",
-    text: "Book a doctor, talk by video, and keep your prescriptions and records in one place.",
-    tools: "React, Java, Spring Boot, Docker, Kubernetes",
-    code: "https://github.com/RavvyS/Healthcare-platform",
+    glyph: "cup",
+    title: "What’s on the coffee menu?",
+    name: "BrewBean",
+    text: "A website for a coffee shop. Look through the menu, scan a QR code, and get updates from the shop.",
+    tools: "Next.js, TypeScript, Supabase",
   },
   {
     glyph: "sun",
@@ -56,12 +56,44 @@ export const projects: Project[] = [
     code: "https://github.com/RavvyS/ETL-Pipeline",
     story: "https://medium.com/@ravindusdc/etl-pipeline-c5567e7c77b3",
   },
+]
+
+// Leave out "url" when the code is not public
+export const moreSolo: { name: string; url?: string }[] = [
+  { name: "Campus Hostel" },
+  { name: "Grocery Plans" },
+  { name: "Smoke Quit" },
+  { name: "PetHomez for Android", url: "https://github.com/RavvyS/PetHomez" },
+  { name: "MovieAPI", url: "https://github.com/RavvyS/MovieAPI" },
+]
+
+// Projects built with other people
+export const together: Project[] = [
+  {
+    glyph: "heart",
+    title: "See a doctor from the sofa",
+    name: "MediCare",
+    text: "Book a doctor, talk by video, and keep your prescriptions and records in one place.",
+    tools: "React, Java, Spring Boot, Docker, Kubernetes",
+    team: "Team of 4",
+    code: "https://github.com/RavvyS/Healthcare-platform",
+  },
+  {
+    glyph: "panel",
+    title: "Share the sunshine",
+    name: "SolarGrid",
+    text: "Got spare solar power? Find a station near you, book a slot, and drop it off with a QR code.",
+    tools: "ASP.NET Core, React, Kotlin, MongoDB",
+    team: "Team of 4",
+    code: "https://github.com/EAD-smart-solar-microgrid-system/smart-solar-microgrid-system",
+  },
   {
     glyph: "bin",
     title: "Which bin does this go in?",
     name: "WasteWise",
     text: "Point your camera at something, find out if it can be recycled, and see where to take it.",
     tools: "React Native, Node.js, PostgreSQL, Gemini",
+    team: "Team of 4",
     code: "https://github.com/RavvyS/wastewise_V2",
   },
   {
@@ -70,6 +102,7 @@ export const projects: Project[] = [
     name: "Booksnest",
     text: "Borrow books, join the waiting list, and pick up where you left off. Librarians keep an eye on what goes in.",
     tools: "React, Node.js, MongoDB, Playwright",
+    team: "Team of 4",
     code: "https://github.com/RavvyS/Booksnest",
   },
   {
@@ -78,17 +111,22 @@ export const projects: Project[] = [
     name: "WildWaves",
     text: "Pick a Madu River trip, book it, and say how it went. The people running it get their own dashboard.",
     tools: "PHP, MySQL, JavaScript",
+    team: "Group project",
     code: "https://github.com/RavvyS/BoatSafariTripManagementSYSTEM",
   },
 ]
 
-export const moreProjects = [
-  { name: "BrewBean coffee shop", url: "https://github.com/RavvyS/coffeeshop-project" },
+export const moreTogether: { name: string; url?: string }[] = [
   { name: "Workforce Management", url: "https://github.com/RavvyS/workForceManagementSystem" },
   { name: "Vehicle Service and Fuel Station", url: "https://github.com/RavvyS/Online-Vehicle-Service-and-Fuel-Station-Management-System" },
-  { name: "PetHomez for Android", url: "https://github.com/RavvyS/PetHomez" },
-  { name: "MovieAPI", url: "https://github.com/RavvyS/MovieAPI" },
 ]
+
+export const research = {
+  title: "Making state land easier to lease",
+  text: "Three teammates and I are researching a better way to lease state land in Sri Lanka. The goal is a process that’s quicker, and open enough that people can see how each decision was made.",
+  part: "My part is the money side. I teach the system to read bank statements and credit reports, work out if a lease is affordable, and help write the proposal.",
+  partners: ["Ministry of Digital Economy", "GovTech Sri Lanka", "Land Department"],
+}
 
 export const work = [
   {

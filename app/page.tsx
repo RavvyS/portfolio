@@ -1,7 +1,61 @@
 import { CopyEmail } from "@/components/copy-email"
 import { Glyph } from "@/components/glyph"
 import { Hero } from "@/components/hero"
-import { help, me, moreProjects, notes, projects, work } from "@/lib/content"
+import { help, me, moreSolo, moreTogether, notes, research, solo, together, work, type Project } from "@/lib/content"
+
+function ProjectList({ items }: { items: Project[] }) {
+  return (
+    <ul className="projects">
+      {items.map((p) => (
+        <li key={p.name}>
+          <Glyph name={p.glyph} />
+          <div className="what">
+            <h4>{p.title}</h4>
+            <p>{p.text}</p>
+          </div>
+          <div className="facts">
+            <p>
+              <strong>{p.name}</strong>
+              <br />
+              {p.tools}
+              {p.team && (
+                <>
+                  <br />
+                  {p.team}
+                </>
+              )}
+            </p>
+            {(p.code || p.story) && (
+              <p className="links">
+                {p.code && (
+                  <a href={p.code} target="_blank" rel="noopener noreferrer" aria-label={`See the code for ${p.name}`}>See the code</a>
+                )}
+                {p.story && (
+                  <a href={p.story} target="_blank" rel="noopener noreferrer" aria-label={`Read the story of ${p.name}`}>Read the story</a>
+                )}
+              </p>
+            )}
+          </div>
+        </li>
+      ))}
+    </ul>
+  )
+}
+
+function More({ items }: { items: { name: string; url?: string }[] }) {
+  return (
+    <div className="more">
+      <p>Also</p>
+      <ul>
+        {items.map((m) => (
+          <li key={m.name}>
+            {m.url ? <a href={m.url} target="_blank" rel="noopener noreferrer">{m.name}</a> : m.name}
+          </li>
+        ))}
+      </ul>
+    </div>
+  )
+}
 
 export default function Home() {
   return (
@@ -12,6 +66,7 @@ export default function Home() {
           <a className="name" href="#home">{me.name}</a>
           <nav aria-label="Main">
             <a href="#made">Things I made</a>
+            <a href="#research">Research</a>
             <a href="#work">Work</a>
             <a href="#notes">Notes</a>
             <a href="#hi">Say hi</a>
@@ -35,37 +90,30 @@ export default function Home() {
         <section id="made" className="made">
           <div className="wrap">
             <h2>Things I made</h2>
-            <ul>
-              {projects.map((p) => (
-                <li key={p.name}>
-                  <Glyph name={p.glyph} />
-                  <div className="what">
-                    <h3>{p.title}</h3>
-                    <p>{p.text}</p>
-                  </div>
-                  <div className="facts">
-                    <p>
-                      <strong>{p.name}</strong>
-                      <br />
-                      {p.tools}
-                    </p>
-                    <p className="links">
-                      <a href={p.code} target="_blank" rel="noopener noreferrer" aria-label={`See the code for ${p.name}`}>See the code</a>
-                      {p.story && (
-                        <a href={p.story} target="_blank" rel="noopener noreferrer" aria-label={`Read the story of ${p.name}`}>Read the story</a>
-                      )}
-                    </p>
-                  </div>
-                </li>
-              ))}
-            </ul>
-            <h3 className="also">Also made by me</h3>
-            <p className="more">
-              {moreProjects.map((m) => (
-                <a key={m.name} href={m.url} target="_blank" rel="noopener noreferrer">{m.name}</a>
-              ))}
-              <a href={me.github} target="_blank" rel="noopener noreferrer">Everything on GitHub</a>
-            </p>
+            <h3 className="group">On my own</h3>
+            <ProjectList items={solo} />
+            <More items={moreSolo} />
+            <h3 className="group">Collaborations</h3>
+            <ProjectList items={together} />
+            <More items={moreTogether} />
+            <a className="quiet all" href={me.github} target="_blank" rel="noopener noreferrer">See everything on GitHub</a>
+          </div>
+        </section>
+
+        <section id="research" className="research">
+          <div className="wrap research-grid">
+            <Glyph name="pin" />
+            <div>
+              <h2>{research.title}</h2>
+              <p>{research.text}</p>
+              <p>{research.part}</p>
+              <h3>In collaboration with</h3>
+              <ul>
+                {research.partners.map((name) => (
+                  <li key={name}>{name}</li>
+                ))}
+              </ul>
+            </div>
           </div>
         </section>
 
