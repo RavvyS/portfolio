@@ -1,66 +1,28 @@
+import { Art } from "@/components/art"
 import { CopyEmail } from "@/components/copy-email"
-import { Glyph } from "@/components/glyph"
-import { Hero } from "@/components/hero"
+import { Gallery } from "@/components/gallery"
 import { help, me, moreSolo, moreTogether, notes, research, solo, together, work, type Project } from "@/lib/content"
 
-function ProjectList({ items }: { items: Project[] }) {
+const out = { target: "_blank", rel: "noopener noreferrer" }
+
+function Links({ p }: { p: Project }) {
+  if (!p.live && !p.code) return null
   return (
-    <ul className="projects">
-      {items.map((p) => (
-        <li key={p.name}>
-          <Glyph name={p.glyph} />
-          <div className="what">
-            <h4>{p.title}</h4>
-            <p>{p.text}</p>
-          </div>
-          <div className="facts">
-            <p>
-              <strong>{p.name}</strong>
-              {p.tools && (
-                <>
-                  <br />
-                  {p.tools}
-                </>
-              )}
-              {p.team && (
-                <>
-                  <br />
-                  {p.team}
-                </>
-              )}
-            </p>
-            {(p.live || p.code || p.story) && (
-              <p className="links">
-                {p.live && (
-                  <a href={p.live} target="_blank" rel="noopener noreferrer" aria-label={`Open ${p.name}`}>Open the site</a>
-                )}
-                {p.code && (
-                  <a href={p.code} target="_blank" rel="noopener noreferrer" aria-label={`See the code for ${p.name}`}>See the code</a>
-                )}
-                {p.story && (
-                  <a href={p.story} target="_blank" rel="noopener noreferrer" aria-label={`Read the story of ${p.name}`}>Read the story</a>
-                )}
-              </p>
-            )}
-          </div>
-        </li>
-      ))}
-    </ul>
+    <p className="links">
+      {p.live && <a href={p.live} {...out} aria-label={`Open ${p.name}`}>Open the site</a>}
+      {p.code && <a href={p.code} {...out} aria-label={`See the code for ${p.name}`}>See the code</a>}
+    </p>
   )
 }
 
 function More({ items }: { items: { name: string; url?: string }[] }) {
   return (
-    <div className="more">
-      <p>Also</p>
-      <ul>
-        {items.map((m) => (
-          <li key={m.name}>
-            {m.url ? <a href={m.url} target="_blank" rel="noopener noreferrer">{m.name}</a> : m.name}
-          </li>
-        ))}
-      </ul>
-    </div>
+    <ul className="more wrap">
+      <li>Also</li>
+      {items.map((m) => (
+        <li key={m.name}>{m.url ? <a href={m.url} {...out}>{m.name}</a> : m.name}</li>
+      ))}
+    </ul>
   )
 }
 
@@ -70,7 +32,7 @@ export default function Home() {
       <a className="skip" href="#made">Skip to my work</a>
       <header className="top">
         <div className="wrap">
-          <a className="name" href="#home">{me.name}</a>
+          <a className="name" href="#home">Ravindu</a>
           <nav aria-label="Main">
             <a href="#made">Things I made</a>
             <a href="#research">Research</a>
@@ -82,45 +44,78 @@ export default function Home() {
       </header>
 
       <main id="home">
-        <Hero>
-          <h1>I make messy things make sense.</h1>
-          <p>
-            Hi, I’m Ravindu. I build apps, websites, and the quiet bits behind them that keep data tidy. Right now
-            I’m an Associate Software Engineer at Team Collaboro.
-          </p>
-          <div className="actions">
-            <a className="button" href="#made">See what I made</a>
-            <a className="quiet" href={me.cv} target="_blank" rel="noopener noreferrer">Read my CV</a>
-          </div>
-        </Hero>
-
-        <section id="made" className="made">
+        <section className="hero">
           <div className="wrap">
-            <h2>Things I made</h2>
-            <h3 className="group">On my own</h3>
-            <ProjectList items={solo} />
-            <More items={moreSolo} />
-            <h3 className="group">Collaborations</h3>
-            <ProjectList items={together} />
-            <More items={moreTogether} />
-            <a className="quiet all" href={me.github} target="_blank" rel="noopener noreferrer">See everything on GitHub</a>
+            <h1>I make messy things make sense.</h1>
+            <p>
+              Hi, I’m Ravindu. I build apps, websites, and the quiet bits behind them that keep data tidy. Right now
+              I’m an Associate Software Engineer at Team Collaboro.
+            </p>
+            <div className="actions">
+              <a className="button" href="#made">See what I made</a>
+              <a className="quiet" href={me.cv} {...out}>Read my CV</a>
+            </div>
+          </div>
+          <div className="photo">
+            <img src={me.photo} width={1200} height={1600} alt={me.name} />
           </div>
         </section>
 
+        <section id="made" className="made">
+          <div className="wrap">
+            <h2>Made on my own</h2>
+          </div>
+          <div className="panels">
+            {solo.map((p) => (
+              <article key={p.name} className={`panel ${p.look}`}>
+                <div className="say">
+                  <p className="which">{p.name}</p>
+                  <h3>{p.title}</h3>
+                  <p>{p.text}</p>
+                  {p.tools && <p className="tools">{p.tools}</p>}
+                  <Links p={p} />
+                </div>
+                <Art look={p.look} />
+              </article>
+            ))}
+          </div>
+          <More items={moreSolo} />
+        </section>
+
+        <section className="together">
+          <div className="wrap">
+            <h2>Collaborations</h2>
+          </div>
+          <Gallery label="Collaborations">
+            {together.map((p) => (
+              <li key={p.name} className={p.look}>
+                <h3>{p.title}</h3>
+                <p>{p.text}</p>
+                <div>
+                  <p><strong>{p.name}</strong>, {p.team?.toLowerCase()}</p>
+                  <p className="tools">{p.tools}</p>
+                  <Links p={p} />
+                </div>
+              </li>
+            ))}
+          </Gallery>
+          <More items={moreTogether} />
+        </section>
+
         <section id="research" className="research">
-          <div className="wrap research-grid">
-            <Glyph name="pin" />
-            <div>
-              <h2>{research.title}</h2>
-              <p>{research.text}</p>
-              <p>{research.part}</p>
-              <h3>In collaboration with</h3>
-              <ul>
-                {research.partners.map((name) => (
-                  <li key={name}>{name}</li>
-                ))}
-              </ul>
-            </div>
+          <div className="wrap">
+            <h2>{research.title}</h2>
+            <p className="big">
+              {`${research.text} ${research.part}`.split(" ").map((word, i) => (
+                <span key={i}>{word} </span>
+              ))}
+            </p>
+            <h3>In collaboration with</h3>
+            <ul>
+              {research.partners.map((name) => (
+                <li key={name}>{name}</li>
+              ))}
+            </ul>
           </div>
         </section>
 
@@ -145,10 +140,10 @@ export default function Home() {
             <ul>
               {work.map((w) => (
                 <li key={w.place}>
-                  <p className="when">{w.when}</p>
                   <div>
-                    <h3>{w.title}</h3>
-                    <p className="place">{w.place}</p>
+                    <h3>{w.place}</h3>
+                    <p>{w.title}</p>
+                    <p className="tools">{w.when}</p>
                   </div>
                   <div>
                     <p>{w.text}</p>
@@ -161,45 +156,40 @@ export default function Home() {
         </section>
 
         <section id="notes" className="notes">
-          <div className="wrap notes-grid">
-            <div>
-              <h2>I break things, then write it down</h2>
-              <p>
-                I like taking things apart to see why they stopped working. When I figure it out, I write a note so the
-                next person has an easier day.
-              </p>
-              <p><a href={me.medium} target="_blank" rel="noopener noreferrer">All my notes on Medium</a></p>
-              <img src={me.photo} alt="Ravindu Hemachandra" loading="lazy" />
-            </div>
+          <div className="wrap">
+            <h2>I break things, then write it down</h2>
+            <p>
+              I like taking things apart to see why they stopped working. When I figure it out, I write a note so the
+              next person has an easier day.
+            </p>
             <ul>
               {notes.map((n) => (
                 <li key={n.url}>
-                  <a href={n.url} target="_blank" rel="noopener noreferrer">
+                  <a href={n.url} {...out}>
                     <strong>{n.title}</strong>
                     <span>{n.text}</span>
                   </a>
                 </li>
               ))}
             </ul>
+            <p><a className="quiet" href={me.medium} {...out}>All my notes on Medium</a></p>
           </div>
         </section>
 
         <section id="hi" className="hi">
           <div className="wrap">
             <h2>Got something messy?</h2>
-            <p>
-              Tell me about it. I’m open to new roles and to building something good together.
-            </p>
+            <p>Tell me about it. I’m open to new roles and to building something good together.</p>
             <a className="email" href={`mailto:${me.email}`}>{me.email}</a>
             <div className="actions">
               <CopyEmail email={me.email} />
-              <a className="quiet" href={me.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a>
-              <a className="quiet" href={me.github} target="_blank" rel="noopener noreferrer">GitHub</a>
-              <a className="quiet" href={me.medium} target="_blank" rel="noopener noreferrer">Medium</a>
+              <a className="quiet" href={me.linkedin} {...out}>LinkedIn</a>
+              <a className="quiet" href={me.github} {...out}>GitHub</a>
+              <a className="quiet" href={me.medium} {...out}>Medium</a>
             </div>
-            <footer>© {new Date().getFullYear()} {me.name}. Made in Kelaniya, Sri Lanka.</footer>
           </div>
         </section>
+        <footer className="wrap">© {new Date().getFullYear()} {me.name}. Made in Kelaniya, Sri Lanka.</footer>
       </main>
     </>
   )
