@@ -110,7 +110,14 @@ export default function Home() {
                 <span key={i}>{word} </span>
               ))}
             </p>
-            <h3>In collaboration with</h3>
+            <figure className="proof">
+            <picture>
+              <source media="(max-width: 820px)" srcSet="/land-lease-phone.webp" width={724} height={1110} />
+              <img src="/land-lease.webp" width={2360} height={1472} alt="The research prototype: with an income of LKR 100,000 and debt of LKR 15,000 a month, a LKR 30,000 lease payment fits within the limit" loading="lazy" />
+            </picture>
+            <figcaption>{research.caption}</figcaption>
+          </figure>
+          <h3>In collaboration with</h3>
             <ul>
               {research.partners.map((name) => (
                 <li key={name}>{name}</li>
