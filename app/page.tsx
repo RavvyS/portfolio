@@ -1,9 +1,9 @@
 import { Art } from "@/components/art"
+import { Calendar } from "@/components/calendar"
 import { CopyEmail } from "@/components/copy-email"
 import { Glyph } from "@/components/glyph"
 import { Hero } from "@/components/hero"
-import { Timeline } from "@/components/timeline"
-import { help, me, moreSolo, moreTogether, notes, research, solo, together, work, type Project } from "@/lib/content"
+import { help, me, moreSolo, moreTogether, notes, research, solo, together, type Project } from "@/lib/content"
 
 function Facts({ p }: { p: Project }) {
   return (
@@ -163,22 +163,8 @@ export default function Home() {
         <section id="work" className="work">
           <div className="wrap">
             <h2>Where I’ve been</h2>
-            <Timeline />
-            <ul>
-              {work.map((w) => (
-                <li key={w.place}>
-                  <p className="when">{w.when}</p>
-                  <div>
-                    <h3>{w.title}</h3>
-                    <p className="place">{w.place}</p>
-                  </div>
-                  <div>
-                    <p>{w.text}</p>
-                    {w.tools && <p className="tools">{w.tools}</p>}
-                  </div>
-                </li>
-              ))}
-            </ul>
+            <p className="how">Each dot is one month. Pick a place to see when I was there.</p>
+            <Calendar />
           </div>
         </section>
 
