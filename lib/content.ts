@@ -132,9 +132,11 @@ export const research = {
   partners: ["Ministry of Digital Economy", "GovTech Sri Lanka", "Land Department"],
 }
 
-export const work = [
+// "from" and "to" draw the timeline. Leave "to" out for the job you have now.
+export const work: { when: string; from: string; to?: string; title: string; place: string; text: string; tools: string }[] = [
   {
     when: "March 2026 to now",
+    from: "2026-03",
     title: "Associate Software Engineer",
     place: "Team Collaboro",
     text: "I build and look after web features, from the button you press to the data behind it. I also talk with clients to work out what they really need.",
@@ -142,6 +144,8 @@ export const work = [
   },
   {
     when: "October 2025 to March 2026",
+    from: "2025-10",
+    to: "2026-03",
     title: "Software Engineer Intern",
     place: "OneData Software Solutions",
     text: "I built app features, hunted down bugs, and learned how a team gets work out in short rounds.",
@@ -149,6 +153,8 @@ export const work = [
   },
   {
     when: "October 2025 to January 2026",
+    from: "2025-10",
+    to: "2026-01",
     title: "Data Analyst",
     place: "Insighture",
     text: "I made the data clean-up run by itself, then built dashboards that anyone could read.",
@@ -156,6 +162,8 @@ export const work = [
   },
   {
     when: "February 2023 to February 2027",
+    from: "2023-02",
+    to: "2027-02",
     title: "BSc (Hons) in Software Engineering",
     place: "SLIIT",
     text: "The studying part. I also wrote for the MS Club while I was at it.",

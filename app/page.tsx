@@ -1,9 +1,12 @@
 import { Art } from "@/components/art"
 import { CopyEmail } from "@/components/copy-email"
 import { Gallery } from "@/components/gallery"
+import { Timeline } from "@/components/timeline"
 import { help, me, moreSolo, moreTogether, notes, research, solo, together, work, type Project } from "@/lib/content"
 
 const out = { target: "_blank", rel: "noopener noreferrer" }
+
+const [now, ...before] = work
 
 function Links({ p }: { p: Project }) {
   if (!p.live && !p.code) return null
@@ -137,18 +140,26 @@ export default function Home() {
         <section id="work" className="work">
           <div className="wrap">
             <h2>Where I’ve been</h2>
-            <ul>
-              {work.map((w) => (
+            <div className="now">
+              <h3>{now.place}</h3>
+              <div>
+                <p className="role">{now.title}</p>
+                <p>{now.when}</p>
+              </div>
+              <div>
+                <p>{now.text}</p>
+                <p className="tools">{now.tools}</p>
+              </div>
+            </div>
+            <Timeline />
+            <ul className="before">
+              {before.map((w) => (
                 <li key={w.place}>
-                  <div>
-                    <h3>{w.place}</h3>
-                    <p>{w.title}</p>
-                    <p className="tools">{w.when}</p>
-                  </div>
-                  <div>
-                    <p>{w.text}</p>
-                    {w.tools && <p className="tools">{w.tools}</p>}
-                  </div>
+                  <h3>{w.place}</h3>
+                  <p className="role">{w.title}</p>
+                  <p>{w.when}</p>
+                  <p className="did">{w.text}</p>
+                  {w.tools && <p className="tools">{w.tools}</p>}
                 </li>
               ))}
             </ul>
