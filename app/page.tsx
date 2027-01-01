@@ -41,7 +41,6 @@ function Shown({ items }: { items: Project[] }) {
       {items.map((p) => (
         <li key={p.name} className={p.glyph}>
           <div className="what">
-            <Glyph name={p.glyph} />
             <h4>{p.title}</h4>
             <p>{p.text}</p>
             <Facts p={p} />
@@ -57,7 +56,7 @@ function Shown({ items }: { items: Project[] }) {
 
 function ProjectList({ items }: { items: Project[] }) {
   return (
-    <ul className="projects">
+    <ul className="projects" tabIndex={0} aria-label="Collaborations">
       {items.map((p) => (
         <li key={p.name}>
           <Glyph name={p.glyph} />
@@ -198,7 +197,7 @@ export default function Home() {
               <img src={me.photo} alt="Ravindu Hemachandra" loading="lazy" />
             </div>
             <ul>
-              {notes.map((n) => (
+              {notes.slice(0, 3).map((n) => (
                 <li key={n.url}>
                   <a href={n.url} target="_blank" rel="noopener noreferrer">
                     <strong>{n.title}</strong>
