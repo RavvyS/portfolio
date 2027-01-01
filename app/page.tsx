@@ -2,6 +2,7 @@ import { Art } from "@/components/art"
 import { CopyEmail } from "@/components/copy-email"
 import { Glyph } from "@/components/glyph"
 import { Hero } from "@/components/hero"
+import { Messy } from "@/components/messy"
 import { Slides } from "@/components/slides"
 import { Trip } from "@/components/trip"
 import { blur } from "@/lib/blur"
@@ -192,22 +193,19 @@ export default function Home() {
           </div>
         </section>
 
-        <section id="hi" className="hi">
-          <div className="wrap">
-            <h2>Got something messy?</h2>
-            <p>
-              Tell me about it. I’m open to new roles and to building something good together.
-            </p>
-            <a className="email" href={`mailto:${me.email}`}>{me.email}</a>
-            <div className="actions">
-              <CopyEmail email={me.email} />
-              <a className="quiet" href={me.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a>
-              <a className="quiet" href={me.github} target="_blank" rel="noopener noreferrer">GitHub</a>
-              <a className="quiet" href={me.medium} target="_blank" rel="noopener noreferrer">Medium</a>
-            </div>
-            <footer>© {new Date().getFullYear()} {me.name}. Made in Kelaniya, Sri Lanka.</footer>
+        <Messy title="Got something messy?">
+          <p>
+            Tell me about it. I’m open to new roles and to building something good together.
+          </p>
+          <a className="email" href={`mailto:${me.email}`}>{me.email}</a>
+          <div className="actions">
+            <CopyEmail email={me.email} />
+            <a className="quiet" href={me.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a>
+            <a className="quiet" href={me.github} target="_blank" rel="noopener noreferrer">GitHub</a>
+            <a className="quiet" href={me.medium} target="_blank" rel="noopener noreferrer">Medium</a>
           </div>
-        </section>
+          <footer>© {new Date().getFullYear()} {me.name}. Made in Kelaniya, Sri Lanka.</footer>
+        </Messy>
       </main>
     </>
   )
