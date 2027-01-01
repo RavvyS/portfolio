@@ -86,22 +86,15 @@ a { color: inherit; text-underline-offset: 0.22em; text-decoration-thickness: 1.
 .three .tools { font-size: 16px; font-weight: 500; }
 
 .work { margin-top: clamp(72px, 10vw, 136px); padding-block: clamp(72px, 10vw, 136px); background: var(--sky); }
-.how { margin-top: 16px; font-size: 1.15rem; }
-.calendar { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 48px clamp(40px, 7vw, 104px); align-items: start; margin-top: clamp(36px, 5vw, 64px); }
-.months { display: grid; grid-template-columns: 2.6em repeat(12, minmax(0, 1fr)); gap: clamp(5px, 0.8vw, 11px); align-items: center; justify-items: center; font-weight: 500; }
-.months .year { justify-self: start; }
-.months i { width: 100%; aspect-ratio: 1; border-radius: 50%; background: var(--ink); transition: background-color 0.35s; }
-.months .empty { width: 22%; opacity: 0.35; }
-.places details { border-top: 2px solid var(--ink); padding-bottom: 20px; }
-.places summary { position: relative; padding-top: 18px; padding-right: 44px; list-style: none; cursor: pointer; }
-.places summary::-webkit-details-marker { display: none; }
-.places h3 { font-size: clamp(1.45rem, 2.3vw, 1.9rem); line-height: 1.15; }
-.places summary:hover h3 { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.16em; }
-.places summary::after { content: ""; position: absolute; top: 24px; right: 4px; width: 20px; height: 20px; border: 2px solid var(--ink); border-radius: 50%; transition: background-color 0.35s, border-color 0.35s; }
-.places [open] summary::after { border-color: var(--red); background: var(--red); }
-.places .role { margin-top: 6px; font-weight: 600; }
-.places .did { margin-top: 12px; }
-.places .tools { margin-top: 8px; font-size: 16px; }
+.work .role { margin-top: 10px; font-weight: 600; }
+.work .tools { margin-top: 10px; font-size: 16px; }
+.now { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 20px clamp(32px, 6vw, 88px); align-items: end; margin-top: clamp(36px, 5vw, 64px); font-size: 1.15rem; }
+.now h3 { font-size: clamp(2.6rem, 6.6vw, 5.5rem); line-height: 0.98; letter-spacing: -0.035em; }
+.now .role { margin-top: 20px; }
+.before { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px clamp(28px, 5vw, 72px); margin-top: clamp(48px, 7vw, 88px); padding-top: clamp(32px, 4vw, 48px); border-top: 2px solid var(--ink); }
+.before h3 { font-size: 1.6rem; line-height: 1.15; }
+.before .did { margin-top: 14px; }
+
 .notes { background: var(--ink); color: var(--white); padding-block: clamp(72px, 10vw, 136px); }
 .notes-grid { display: grid; grid-template-columns: 1fr 1.15fr; gap: 48px clamp(40px, 8vw, 120px); align-items: start; }
 .notes-grid > div p { margin-top: 20px; max-width: 32em; }
@@ -121,7 +114,7 @@ a { color: inherit; text-underline-offset: 0.22em; text-decoration-thickness: 1.
 .hi footer { margin-top: clamp(72px, 10vw, 128px); font-size: 16px; }
 
 @media (max-width: 860px) {
-  .shown li, .calendar { grid-template-columns: minmax(0, 1fr); }
+  .shown li, .now, .before { grid-template-columns: minmax(0, 1fr); }
   .tile { height: 500px; }
   .hero-grid { grid-template-columns: 1fr; padding-block: 28px 48px; min-height: 0; gap: 36px; }
   .stage { height: 230px; }
@@ -146,5 +139,4 @@ a { color: inherit; text-underline-offset: 0.22em; text-decoration-thickness: 1.
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .months i { transition: none; }
 }
