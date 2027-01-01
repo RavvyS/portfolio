@@ -16,8 +16,12 @@ function ProjectList({ items }: { items: Project[] }) {
           <div className="facts">
             <p>
               <strong>{p.name}</strong>
-              <br />
-              {p.tools}
+              {p.tools && (
+                <>
+                  <br />
+                  {p.tools}
+                </>
+              )}
               {p.team && (
                 <>
                   <br />
@@ -25,8 +29,11 @@ function ProjectList({ items }: { items: Project[] }) {
                 </>
               )}
             </p>
-            {(p.code || p.story) && (
+            {(p.live || p.code || p.story) && (
               <p className="links">
+                {p.live && (
+                  <a href={p.live} target="_blank" rel="noopener noreferrer" aria-label={`Open ${p.name}`}>Open the site</a>
+                )}
                 {p.code && (
                   <a href={p.code} target="_blank" rel="noopener noreferrer" aria-label={`See the code for ${p.name}`}>See the code</a>
                 )}

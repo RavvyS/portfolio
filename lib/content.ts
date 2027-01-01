@@ -16,8 +16,9 @@ export type Project = {
   title: string
   name: string
   text: string
-  tools: string
+  tools?: string
   team?: string
+  live?: string
   code?: string
   story?: string
 }
@@ -25,44 +26,46 @@ export type Project = {
 // Projects Ravindu built alone
 export const solo: Project[] = [
   {
+    glyph: "laptop",
+    title: "Clean your Mac, keep your files",
+    name: "Mactimize",
+    text: "A Mac app that finds the junk. You check the list before anything goes, cleaned files land in the Trash first, and protected ones are left alone.",
+  },
+  {
+    glyph: "lungs",
+    title: "Get your breath back",
+    name: "BreathBack",
+    text: "An app for people who want to quit smoking.",
+  },
+  {
     glyph: "paw",
     title: "Find a pet a home",
-    name: "PetHomez V2",
+    name: "PetHomez",
     text: "Search for pets near you, apply to adopt, and chat with the shelter. Shelter staff get their own tools for health records, visits and feeding.",
     tools: "React Native, Next.js, Supabase, PostgreSQL",
   },
   {
+    glyph: "house",
+    title: "Find a room near campus",
+    name: "CampusHostel",
+    text: "See the rent, the photos and how far it is from your lectures, then call or WhatsApp the owner yourself. It’s free for students.",
+    live: "https://campushostel-lk.vercel.app/",
+  },
+  {
     glyph: "cup",
-    title: "What’s on the coffee menu?",
-    name: "BrewBean",
-    text: "A website for a coffee shop. Look through the menu, scan a QR code, and get updates from the shop.",
-    tools: "Next.js, TypeScript, Supabase",
-  },
-  {
-    glyph: "sun",
-    title: "Will it be hot tomorrow?",
-    name: "Weather Prediction",
-    text: "I gave a computer weather records going back to 1970 and asked it to guess tomorrow’s high. Then I tested its guesses on days that had already happened.",
-    tools: "Python, pandas, scikit-learn",
-    code: "https://github.com/RavvyS/WeatherPredictLive-ML",
-    story: "https://medium.com/@ravindusdc/weather-prediction-using-ridge-regression-ml-4f8d9f43343b",
-  },
-  {
-    glyph: "bars",
-    title: "Weather data that tidies itself",
-    name: "ETL Pipeline",
-    text: "It picks up raw weather data, cleans it, and puts it away neatly in a database.",
-    tools: "Python, Airflow, PostgreSQL",
-    code: "https://github.com/RavvyS/ETL-Pipeline",
-    story: "https://medium.com/@ravindusdc/etl-pipeline-c5567e7c77b3",
+    title: "Stop waving at the waiter",
+    name: "Menu කඩේ",
+    text: "Scan the code on your table, pick your food, and the kitchen sees it with your table number. Can’t decide? Ask the menu.",
+    tools: "Next.js, Supabase, Gemini",
+    live: "https://menu-kade.vercel.app/",
   },
 ]
 
-// Leave out "url" when the code is not public
+// Leave out "url" when there is nothing public to open
 export const moreSolo: { name: string; url?: string }[] = [
-  { name: "Campus Hostel" },
-  { name: "Grocery Plans" },
-  { name: "Smoke Quit" },
+  { name: "GroceryPlan" },
+  { name: "Weather Prediction", url: "https://github.com/RavvyS/WeatherPredictLive-ML" },
+  { name: "ETL Pipeline", url: "https://github.com/RavvyS/ETL-Pipeline" },
   { name: "PetHomez for Android", url: "https://github.com/RavvyS/PetHomez" },
   { name: "MovieAPI", url: "https://github.com/RavvyS/MovieAPI" },
 ]
