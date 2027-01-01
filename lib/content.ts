@@ -28,6 +28,7 @@ export const solo: Project[] = [
     title: "Clean your Mac, keep your files",
     name: "Mactimize",
     text: "A Mac app that finds the junk. You check the list before anything goes, cleaned files land in the Trash first, and protected ones are left alone.",
+    live: "https://mactimize-website.vercel.app/",
   },
   {
     look: "breath",
@@ -41,6 +42,7 @@ export const solo: Project[] = [
     name: "PetHomez",
     text: "Search for pets near you, apply to adopt, and chat with the shelter. Shelter staff get their own tools for health records, visits and feeding.",
     tools: "React Native, Next.js, Supabase, PostgreSQL",
+    live: "https://pet-homez-v2-gy63.vercel.app/",
   },
   {
     look: "hostel",
