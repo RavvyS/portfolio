@@ -88,7 +88,11 @@ a { color: inherit; text-underline-offset: 0.22em; text-decoration-thickness: 1.
 .work { margin-top: clamp(72px, 10vw, 136px); padding-block: clamp(72px, 10vw, 136px); background: var(--sky); }
 .work .role { margin-top: 10px; font-weight: 600; }
 .work .tools { margin-top: 10px; font-size: 16px; }
-.now { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 20px clamp(32px, 6vw, 88px); align-items: end; margin-top: clamp(36px, 5vw, 64px); font-size: 1.15rem; }
+.now { position: relative; display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 36px clamp(32px, 6vw, 88px); align-items: center; margin-top: clamp(28px, 4vw, 48px); font-size: 1.15rem; }
+.now canvas { --out: clamp(20px, 4vw, 48px); position: absolute; top: -48px; left: calc(-1 * var(--out)); width: calc(100% + 2 * var(--out)); height: calc(100% + 96px); pointer-events: none; }
+.now-words { position: relative; }
+.now-words .did { margin-top: 20px; max-width: 32em; }
+.now-stage { height: clamp(260px, 30vw, 380px); }
 .now h3 { font-size: clamp(2.6rem, 6.6vw, 5.5rem); line-height: 0.98; letter-spacing: -0.035em; }
 .now .role { margin-top: 20px; }
 .before { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px clamp(28px, 5vw, 72px); margin-top: clamp(48px, 7vw, 88px); padding-top: clamp(32px, 4vw, 48px); border-top: 2px solid var(--ink); }
@@ -117,7 +121,7 @@ a { color: inherit; text-underline-offset: 0.22em; text-decoration-thickness: 1.
   .shown li, .now, .before { grid-template-columns: minmax(0, 1fr); }
   .tile { height: 500px; }
   .hero-grid { grid-template-columns: 1fr; padding-block: 28px 48px; min-height: 0; gap: 36px; }
-  .stage { height: 230px; }
+  .stage, .now-stage { height: 230px; }
   .projects li { grid-template-columns: 96px minmax(0, 1fr); align-items: start; }
   .facts { grid-column: 2; }
   .three, .notes-grid, .research-grid { grid-template-columns: 1fr; }

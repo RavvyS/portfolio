@@ -2,6 +2,7 @@ import { Art } from "@/components/art"
 import { CopyEmail } from "@/components/copy-email"
 import { Glyph } from "@/components/glyph"
 import { Hero } from "@/components/hero"
+import { Now } from "@/components/now"
 import { help, me, moreSolo, moreTogether, notes, research, solo, together, work, type Project } from "@/lib/content"
 
 const [now, ...before] = work
@@ -164,17 +165,13 @@ export default function Home() {
         <section id="work" className="work">
           <div className="wrap">
             <h2>Where I’ve been</h2>
-            <div className="now">
-              <div>
-                <h3>{now.place}</h3>
-                <p className="role">{now.title}</p>
-                <p>{now.when}</p>
-              </div>
-              <div>
-                <p>{now.text}</p>
-                <p className="tools">{now.tools}</p>
-              </div>
-            </div>
+            <Now>
+              <h3>{now.place}</h3>
+              <p className="role">{now.title}</p>
+              <p>{now.when}</p>
+              <p className="did">{now.text}</p>
+              <p className="tools">{now.tools}</p>
+            </Now>
             <ul className="before">
               {before.map((w) => (
                 <li key={w.place}>
