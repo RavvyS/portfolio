@@ -18,6 +18,7 @@ h1, h2, h3, h4 { font-family: var(--display); font-weight: 600; text-wrap: balan
 h2 { font-size: clamp(2rem, 4.4vw, 3.25rem); line-height: 1.05; }
 a { color: inherit; text-underline-offset: 0.22em; text-decoration-thickness: 1.5px; }
 :focus-visible { outline: 3px solid currentColor; outline-offset: 4px; border-radius: 4px; }
+img { background-size: cover; }
 .wrap { width: 100%; max-width: 1240px; margin-inline: auto; padding-inline: clamp(20px, 4vw, 48px); }
 .skip { position: absolute; left: -999px; z-index: 9; background: var(--ink); color: var(--white); padding: 12px 18px; }
 .skip:focus { left: 12px; top: 12px; }
@@ -100,7 +101,7 @@ a { color: inherit; text-underline-offset: 0.22em; text-decoration-thickness: 1.
 .notes { background: var(--ink); color: var(--white); padding-block: clamp(52px, 6vw, 84px); }
 .notes-grid { display: grid; grid-template-columns: 1fr 1.15fr; gap: 48px clamp(40px, 8vw, 120px); align-items: start; }
 .notes-grid > div p { margin-top: 20px; max-width: 32em; }
-.notes img { display: block; width: min(100%, 200px); aspect-ratio: 4 / 5; object-fit: cover; margin-top: 24px; border-radius: 20px; }
+.notes img { display: block; width: min(100%, 200px); height: auto; aspect-ratio: 4 / 5; object-fit: cover; margin-top: 24px; border-radius: 20px; }
 .notes-grid > div a { display: inline-flex; align-items: center; min-height: 44px; }
 .notes li + li { border-top: 1px solid #45427a; }
 .notes li a { display: block; padding: 20px 0; text-decoration: none; }

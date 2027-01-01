@@ -3,6 +3,7 @@ import { CopyEmail } from "@/components/copy-email"
 import { Glyph } from "@/components/glyph"
 import { Hero } from "@/components/hero"
 import { Trip } from "@/components/trip"
+import { blur } from "@/lib/blur"
 import { help, me, moreSolo, moreTogether, notes, research, solo, together, type Project } from "@/lib/content"
 
 function Facts({ p }: { p: Project }) {
@@ -175,7 +176,7 @@ export default function Home() {
                 next person has an easier day.
               </p>
               <p><a href={me.medium} target="_blank" rel="noopener noreferrer">All my notes on Medium</a></p>
-              <img src={me.photo} alt="Ravindu Hemachandra" loading="lazy" />
+              <img src={me.photo} width={520} height={693} alt="Ravindu Hemachandra" fetchPriority="low" decoding="async" style={{ backgroundImage: blur.me }} />
             </div>
             <ul>
               {notes.slice(0, 3).map((n) => (

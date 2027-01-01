@@ -8,7 +8,7 @@ export const me = {
   linkedin: "https://www.linkedin.com/in/ravindu-s-hemachandra-ba750425a/",
   medium: "https://medium.com/@ravindusdc",
   cv: "/Ravindu_Hemachandra.pdf",
-  photo: "/ravindu-portrait.jpg",
+  photo: "/ravindu-portrait.webp",
 }
 
 export type Project = {
