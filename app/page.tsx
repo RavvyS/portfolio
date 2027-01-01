@@ -2,6 +2,7 @@ import { Art } from "@/components/art"
 import { CopyEmail } from "@/components/copy-email"
 import { Glyph } from "@/components/glyph"
 import { Hero } from "@/components/hero"
+import { Slides } from "@/components/slides"
 import { Trip } from "@/components/trip"
 import { blur } from "@/lib/blur"
 import { help, me, moreSolo, moreTogether, notes, research, solo, together, type Project } from "@/lib/content"
@@ -55,7 +56,7 @@ function Shown({ items }: { items: Project[] }) {
 
 function ProjectList({ items }: { items: Project[] }) {
   return (
-    <ul className="projects" tabIndex={0} aria-label="Collaborations">
+    <Slides label="Collaborations">
       {items.map((p) => (
         <li key={p.name}>
           <Glyph name={p.glyph} />
@@ -66,7 +67,7 @@ function ProjectList({ items }: { items: Project[] }) {
           <Facts p={p} />
         </li>
       ))}
-    </ul>
+    </Slides>
   )
 }
 
