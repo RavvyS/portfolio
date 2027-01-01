@@ -1,4 +1,6 @@
 // All the words on the site live here. Change them, save, and the page updates.
+import type { GlyphName } from "./glyphs"
+
 export const me = {
   name: "Ravindu Hemachandra",
   email: "ravindusdc@gmail.com",
@@ -10,7 +12,7 @@ export const me = {
 }
 
 export type Project = {
-  look: string // which colours and picture to use, see globals.css and components/art.tsx
+  glyph: GlyphName // the dot picture, see lib/glyphs.ts
   title: string
   name: string
   text: string
@@ -24,21 +26,21 @@ export type Project = {
 // Projects Ravindu built alone
 export const solo: Project[] = [
   {
-    look: "mac",
+    glyph: "mac",
     title: "Clean your Mac, keep your files",
     name: "Mactimize",
     text: "A Mac app that finds the junk. You check the list before anything goes, cleaned files land in the Trash first, and protected ones are left alone.",
     live: "https://mactimize-website.vercel.app/",
   },
   {
-    look: "breath",
+    glyph: "lungs",
     title: "Get your breath back",
     name: "BreathBack",
     text: "For people who want to quit smoking. Keep a small promise each day and watch a pair of lungs clear and blossom. When a craving hits, it helps you breathe through it.",
     tools: "Flutter, Dart, SQLite",
   },
   {
-    look: "paw",
+    glyph: "paw",
     title: "Find a pet a home",
     name: "PetHomez",
     text: "Search for pets near you, apply to adopt, and chat with the shelter. Shelter staff get their own tools for health records, visits and feeding.",
@@ -46,14 +48,14 @@ export const solo: Project[] = [
     live: "https://pet-homez-v2-gy63.vercel.app/",
   },
   {
-    look: "hostel",
+    glyph: "room",
     title: "Find a room near campus",
     name: "CampusHostel",
     text: "See the rent, the photos and how far it is from your lectures, then call or WhatsApp the owner yourself. It’s free for students.",
     live: "https://campushostel-lk.vercel.app/",
   },
   {
-    look: "kade",
+    glyph: "bowl",
     title: "Stop waving at the waiter",
     name: "Menu කඩේ",
     text: "Scan the code on your table, pick your food, and the kitchen sees it with your table number. Can’t decide? Ask the menu.",
@@ -74,7 +76,7 @@ export const moreSolo: { name: string; url?: string }[] = [
 // Projects built with other people
 export const together: Project[] = [
   {
-    look: "rose",
+    glyph: "heart",
     title: "See a doctor from the sofa",
     name: "MediCare",
     text: "Book a doctor, talk by video, and keep your prescriptions and records in one place.",
@@ -83,7 +85,7 @@ export const together: Project[] = [
     code: "https://github.com/RavvyS/Healthcare-platform",
   },
   {
-    look: "sun",
+    glyph: "panel",
     title: "Share the sunshine",
     name: "SolarGrid",
     text: "Got spare solar power? Find a station near you, book a slot, and drop it off with a QR code.",
@@ -92,7 +94,7 @@ export const together: Project[] = [
     code: "https://github.com/EAD-smart-solar-microgrid-system/smart-solar-microgrid-system",
   },
   {
-    look: "leaf",
+    glyph: "bin",
     title: "Which bin does this go in?",
     name: "WasteWise",
     text: "Point your camera at something, find out if it can be recycled, and see where to take it.",
@@ -101,7 +103,7 @@ export const together: Project[] = [
     code: "https://github.com/RavvyS/wastewise_V2",
   },
   {
-    look: "plum",
+    glyph: "book",
     title: "A library in your pocket",
     name: "Booksnest",
     text: "Borrow books, join the waiting list, and pick up where you left off. Librarians keep an eye on what goes in.",
@@ -110,7 +112,7 @@ export const together: Project[] = [
     code: "https://github.com/RavvyS/Booksnest",
   },
   {
-    look: "sea",
+    glyph: "boat",
     title: "Book a boat safari",
     name: "WildWaves",
     text: "Pick a Madu River trip, book it, and say how it went. The people running it get their own dashboard.",

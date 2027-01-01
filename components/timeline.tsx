@@ -1,32 +1,40 @@
 import { work } from "@/lib/content"
 
-// Draws one bar for each place in the work list, using its "from" and "to" months.
+// One column of dots for every month, using the "from" and "to" months in the work list.
 const month = (ym: string) => {
   const [y, m] = ym.split("-").map(Number)
   return y * 12 + m - 1
 }
+const TALL = 3
 
 export function Timeline() {
-  const today = month(new Date().toISOString().slice(0, 7)) + 1
-  const bars = [...work]
+  const today = month(new Date().toISOString().slice(0, 7))
+  const rows = [...work]
     .reverse()
-    .map((w) => ({ place: w.place, now: !w.to, start: month(w.from), end: w.to ? month(w.to) + 1 : today }))
-  const first = Math.min(...bars.map((b) => b.start))
-  const last = Math.max(...bars.map((b) => b.end))
-  const at = (m: number) => `${(((m - first) / (last - first)) * 100).toFixed(2)}%`
-  const years = []
-  for (let y = Math.floor(first / 12); y * 12 <= last - 6; y++) years.push({ y, x: at(Math.max(y * 12, first)) })
+    .map((w) => ({ place: w.place, now: !w.to, start: month(w.from), end: w.to ? month(w.to) : today }))
+  const first = Math.min(...rows.map((r) => r.start))
+  const last = Math.max(...rows.map((r) => r.end))
+  const months = Array.from({ length: last - first + 1 }, (_, i) => first + i)
+  const years = months.filter((m, i) => (i === 0 || m % 12 === 0) && last - m > 5)
 
   // The same dates are written out in the list, so screen readers skip the drawing.
   return (
     <div className="line" aria-hidden="true">
-      {years.map(({ y, x }) => (
-        <span key={y} className="year" style={{ left: x }}>{y}</span>
-      ))}
-      {bars.map((b) => (
-        <div key={b.place} className="row">
-          <span className={b.now ? "bar now-bar" : "bar"} style={{ left: at(b.start), width: at(first + b.end - b.start) }} />
-          <span className={b.start === first ? "tag inside" : "tag"} style={b.start === first ? undefined : { width: at(b.start) }}><b>{b.place}</b></span>
+      <div className="years">
+        {years.map((m) => (
+          <span key={m} style={{ left: `${((m - first) / months.length) * 100}%` }}>{Math.floor(m / 12)}</span>
+        ))}
+      </div>
+      {rows.map((r) => (
+        <div key={r.place} className={r.now ? "row today" : "row"}>
+          <p>{r.place}</p>
+          <svg viewBox={`0 0 ${months.length} ${TALL}`}>
+            {months.flatMap((m, x) =>
+              Array.from({ length: TALL }, (_, y) => (
+                <circle key={`${m}-${y}`} cx={x + 0.5} cy={y + 0.5} r={m >= r.start && m <= r.end ? 0.4 : 0.14} className={m >= r.start && m <= r.end ? "on" : undefined} />
+              )),
+            )}
+          </svg>
         </div>
       ))}
     </div>
