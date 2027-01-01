@@ -134,35 +134,27 @@ export const research = {
   partners: ["Ministry of Digital Economy", "GovTech Sri Lanka", "Land Department"],
 }
 
-// The first one is shown big, so keep the job you have now at the top.
+// Newest first. The red dot travels from the last one up to the first.
 export const work = [
   {
     when: "March 2026 to now",
     title: "Associate Software Engineer",
     place: "Team Collaboro",
-    text: "I build and look after web features, from the button you press to the data behind it. I also talk with clients to work out what they really need.",
-    tools: "React, Next.js, Node.js, SQL",
   },
   {
     when: "October 2025 to March 2026",
     title: "Software Engineer Intern",
     place: "OneData Software Solutions",
-    text: "I built app features, hunted down bugs, and learned how a team gets work out in short rounds.",
-    tools: ".NET Core, React, REST APIs, WSO2",
   },
   {
     when: "October 2025 to January 2026",
     title: "Data Analyst",
     place: "Insighture",
-    text: "I made the data clean-up run by itself, then built dashboards that anyone could read.",
-    tools: "Python, SQL, Power BI, Microsoft Fabric",
   },
   {
     when: "February 2023 to February 2027",
     title: "BSc (Hons) in Software Engineering",
     place: "SLIIT",
-    text: "The studying part. I also wrote for the MS Club while I was at it.",
-    tools: "",
   },
 ]
 

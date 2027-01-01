@@ -2,9 +2,6 @@
 
 import { useEffect, useRef, type ReactNode } from "react"
 import { startDotField } from "@/lib/dot-field"
-import type { GlyphName } from "@/lib/glyphs"
-
-const pictures: GlyphName[] = ["hi", "mac", "lungs", "paw", "room", "bowl", "pin", "heart", "panel", "bin", "book", "boat"]
 
 export function Hero({ children }: { children: ReactNode }) {
   const host = useRef<HTMLElement>(null)
@@ -12,7 +9,7 @@ export function Hero({ children }: { children: ReactNode }) {
   const stage = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
-    return startDotField(canvas.current!, stage.current!, host.current!, pictures)
+    return startDotField(canvas.current!, stage.current!, host.current!)
   }, [])
 
   return (

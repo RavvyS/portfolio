@@ -1,15 +1,16 @@
-// The moving dots: scattered first, then tidy, then on to the next picture.
+// The moving dots at the top of the page: scattered first, then tidy, then on to the next picture.
 import { cells, type GlyphName } from "./glyphs"
 
+const ORDER: GlyphName[] = ["hi", "mac", "lungs", "paw", "room", "bowl", "pin", "heart", "panel", "bin", "book", "boat"]
 const CHANGE_EVERY = 4000 // milliseconds between pictures, including about 2 seconds of moving
 const SPLIT = 3 // each picture cell is drawn as SPLIT x SPLIT dots
 
 type Dot = { x: number; y: number; vx: number; vy: number; tx: number; ty: number; red: boolean; wait: number }
 
-export function startDotField(canvas: HTMLCanvasElement, stage: HTMLElement, host: HTMLElement, order: GlyphName[], cloud = false) {
+export function startDotField(canvas: HTMLCanvasElement, stage: HTMLElement, host: HTMLElement) {
   const ctx = canvas.getContext("2d")!
   const still = window.matchMedia("(prefers-reduced-motion: reduce)")
-  const most = Math.max(...order.map((n) => cells(n).dots.length)) * SPLIT * SPLIT
+  const most = Math.max(...ORDER.map((n) => cells(n).dots.length)) * SPLIT * SPLIT
   const dots: Dot[] = Array.from({ length: most }, () => ({ x: 0, y: 0, vx: 0, vy: 0, tx: 0, ty: 0, red: false, wait: 0 }))
   const css = getComputedStyle(canvas)
   const ink = css.getPropertyValue("--ink").trim()
@@ -24,7 +25,7 @@ export function startDotField(canvas: HTMLCanvasElement, stage: HTMLElement, hos
   let mouse: { x: number; y: number } | null = null
 
   function aim() {
-    const g = cells(order[shape])
+    const g = cells(ORDER[shape])
     const box = canvas.getBoundingClientRect()
     const s = stage.getBoundingClientRect()
     const unit = Math.min(s.width / g.w, s.height / g.h)
@@ -114,7 +115,7 @@ export function startDotField(canvas: HTMLCanvasElement, stage: HTMLElement, hos
 
   function next() {
     if (still.matches || !onScreen || document.hidden) return
-    shape = (shape + 1) % order.length
+    shape = (shape + 1) % ORDER.length
     aim()
     for (const d of dots) {
       const a = Math.random() * Math.PI * 2
@@ -146,13 +147,6 @@ export function startDotField(canvas: HTMLCanvasElement, stage: HTMLElement, hos
     for (const d of dots) {
       d.x = x0 + Math.random() * (w - x0)
       d.y = y0 + Math.random() * (h - y0)
-      if (cloud) {
-        // a loose round cloud instead of filling the whole space
-        const a = Math.random() * Math.PI * 2
-        const r = 0.6 * Math.random() ** 0.6
-        d.x = x0 + s.width / 2 + Math.cos(a) * r * s.width
-        d.y = s.top - box.top + s.height / 2 + Math.sin(a) * r * s.height
-      }
       d.wait = 25 + Math.random() * 45
     }
     wake()
