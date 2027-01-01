@@ -91,9 +91,6 @@ a { color: inherit; text-underline-offset: 0.22em; }
 .research { margin-top: clamp(96px, 13vw, 176px); padding-block: clamp(96px, 13vw, 184px); background: var(--night); color: #f4f6fb; }
 .research h2 { max-width: 10em; }
 .big { max-width: 24em; margin-top: clamp(32px, 5vw, 64px); font-size: clamp(1.55rem, 3.3vw, 2.65rem); font-weight: 600; line-height: 1.22; letter-spacing: -0.025em; }
-.proof { margin: clamp(56px, 8vw, 104px) 0 0; }
-.proof img { display: block; width: 100%; height: auto; border-radius: 28px; }
-.proof figcaption { margin-top: 18px; color: #a7adbb; }
 .research h3 { margin-top: clamp(56px, 8vw, 104px); font-size: 1.1rem; font-weight: 500; letter-spacing: 0; color: #a7adbb; }
 .research li { font-size: clamp(1.3rem, 2.3vw, 1.75rem); font-weight: 650; letter-spacing: -0.02em; }
 .research ul { display: flex; flex-wrap: wrap; gap: 8px 48px; margin-top: 14px; }

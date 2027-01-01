@@ -129,7 +129,6 @@ export const research = {
   title: "Making state land easier to lease",
   text: "Three teammates and I are researching a better way to lease state land in Sri Lanka. The goal is a process that’s quicker, and open enough that people can see how each decision was made.",
   part: "My part is the money side. I teach the system to read bank statements and credit reports, work out if a lease is affordable, and help write the proposal.",
-  caption: "My part of the prototype, checking if a lease is affordable. The numbers are made up.",
   partners: ["Ministry of Digital Economy", "GovTech Sri Lanka", "Land Department"],
 }
 
