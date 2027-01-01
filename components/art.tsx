@@ -1,6 +1,7 @@
 // The pictures inside the project panels.
 // To use a new screenshot, put it in the public folder and change its line here.
-const phones: Record<string, { src: string; h: number; alt: string }> = {
+const phones: Record<string, { src: string; h: number; w?: number; alt: string }> = {
+  breath: { src: "/breathback.webp", h: 1857, w: 858, alt: "BreathBack on a phone: lungs with blossoms, 18 of 21 days kept, and a button to calm a craving" },
   paw: { src: "/pethomez.webp", h: 992, alt: "PetHomez on a phone: Find a pet, build a home, with a woman hugging her dog" },
   hostel: { src: "/campushostel.webp", h: 764, alt: "CampusHostel on a phone: search by campus, with a photo of a student room" },
   kade: { src: "/menu-kade.webp", h: 980, alt: "Menu කඩේ on a phone: a painted roadside shop with a QR code on the counter" },
@@ -14,19 +15,10 @@ export function Art({ look }: { look: string }) {
         <div className="base" />
       </div>
     )
-  if (look === "breath")
-    return (
-      <div className="art lungs" aria-hidden="true">
-        <i />
-        <i />
-        <i />
-        <i />
-      </div>
-    )
   const shot = phones[look]
   return (
     <div className="art phone">
-      <img src={shot.src} width={485} height={shot.h} alt={shot.alt} loading="lazy" />
+      <img src={shot.src} width={shot.w ?? 485} height={shot.h} alt={shot.alt} loading="lazy" />
     </div>
   )
 }

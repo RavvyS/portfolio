@@ -63,12 +63,6 @@ a { color: inherit; text-underline-offset: 0.22em; }
 .laptop { width: min(880px, 88%); padding-top: 48px; }
 .screen { width: 100%; height: auto; border: 10px solid #23262f; border-bottom: 0; border-radius: 26px 26px 0 0; }
 .base { height: 20px; margin-inline: -7%; border-radius: 4px 4px 0 0; background: linear-gradient(#4a4f5c, #2b2e37); }
-.lungs { position: relative; width: min(400px, 82%); aspect-ratio: 1; margin-block: auto; }
-.lungs i { position: absolute; inset: 0; border-radius: 50%; background: #1f83ff; opacity: 0.16; animation: breathe 9s ease-in-out infinite; }
-.lungs i:nth-child(2) { inset: 13%; opacity: 0.24; animation-delay: 0.15s; }
-.lungs i:nth-child(3) { inset: 26%; opacity: 0.42; animation-delay: 0.3s; }
-.lungs i:nth-child(4) { inset: 38%; opacity: 1; animation-delay: 0.45s; }
-@keyframes breathe { 0%, 100% { transform: scale(0.74); } 45%, 55% { transform: scale(1); } }
 .phone { width: min(330px, 74%); margin-top: 36px; margin-bottom: -60px; padding: 10px 10px 0; border-radius: 46px 46px 0 0; background: #0c0e14; flex: 1; overflow: hidden; }
 .phone img { width: 100%; height: auto; border-radius: 37px 37px 0 0; }
 .panel:has(.phone) { height: 800px; }
@@ -136,14 +130,12 @@ footer.wrap { padding-block: 24px 32px; text-align: center; font-size: 15px; col
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .lungs i { animation: none; }
 }
 
 @media (max-width: 820px) {
   .panels { grid-template-columns: minmax(0, 1fr); }
   .panel, .mac { min-height: 620px; }
   .panel:has(.phone) { height: 760px; }
-  .lungs { margin-block: 40px; }
   .mac { min-height: 0; }
   .laptop { padding-top: 56px; }
   .screen { border-width: 7px; border-radius: 18px 18px 0 0; }

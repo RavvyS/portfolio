@@ -34,7 +34,8 @@ export const solo: Project[] = [
     look: "breath",
     title: "Get your breath back",
     name: "BreathBack",
-    text: "An app for people who want to quit smoking.",
+    text: "For people who want to quit smoking. Keep a small promise each day and watch a pair of lungs clear and blossom. When a craving hits, it helps you breathe through it.",
+    tools: "Flutter, Dart, SQLite",
   },
   {
     look: "paw",
