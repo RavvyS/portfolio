@@ -58,11 +58,21 @@ img { background-size: cover; }
 .laptop { width: 100%; max-width: 900px; }
 .screen { display: block; width: 100%; height: auto; border: 6px solid var(--ink); border-bottom: 0; border-radius: 16px 16px 0 0; }
 .base { height: 11px; margin-inline: -6%; border-radius: 3px 3px 0 0; background: #2c2963; }
-.projects { margin-top: 28px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px clamp(28px, 4vw, 56px); }
-.projects li { display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 10px 18px; align-content: start; align-items: start; }
-.projects .facts { grid-column: 2; }
-.projects .what p { font-size: 16px; }
-.made .projects h4 { font-size: 1.35rem; }
+.carousel { --edge: max(clamp(20px, 4vw, 48px), calc(50vw - 572px)); margin-top: 28px; }
+.cards { display: grid; grid-auto-flow: column; grid-auto-columns: min(340px, 80vw); gap: 16px; margin-inline: calc(50% - 50vw); padding-inline: var(--edge); scroll-padding-inline: var(--edge); overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
+.cards::-webkit-scrollbar { display: none; }
+.cards li { display: flex; flex-direction: column; padding: 26px 26px 14px; border-radius: 24px; background: var(--sky); scroll-snap-align: start; }
+.cards .glyph { width: 96px; margin: 0 0 20px -4px; }
+.cards .what p { font-size: 16px; }
+.cards .facts { margin-top: auto; padding-top: 18px; color: var(--ink); }
+.made .cards h4 { font-size: 1.55rem; }
+.steer { display: flex; align-items: center; gap: 10px; margin-top: 20px; }
+.marks { display: flex; gap: 10px; margin-right: auto; }
+.marks i { width: 11px; height: 11px; border-radius: 50%; background: var(--ink); transition: background-color 0.3s; }
+.marks .on { background: var(--red); }
+.steer button { display: grid; place-items: center; width: 48px; height: 48px; border: 0; border-radius: 50%; background: var(--sky); color: var(--ink); cursor: pointer; }
+@media (hover: hover) { .steer button:hover { background: var(--ink); color: var(--white); } }
+.steer svg { width: 24px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
 .glyph { display: block; width: 100%; fill: var(--ink); }
 .glyph .red { fill: var(--red); }
 .made h4 { font-size: clamp(1.6rem, 2.9vw, 2.25rem); line-height: 1.1; }
@@ -138,8 +148,6 @@ img { background-size: cover; }
 @media (max-width: 860px) {
   .shown, .shown .mac { grid-template-columns: minmax(0, 1fr); }
   .shown { gap: 36px; }
-  .projects { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: min(78%, 320px); gap: 28px; margin-inline: calc(-1 * clamp(20px, 4vw, 48px)); padding-inline: clamp(20px, 4vw, 48px); scroll-padding-inline: clamp(20px, 4vw, 48px); overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
-  .projects li { scroll-snap-align: start; }
   .hero-grid { grid-template-columns: 1fr; padding-block: 28px 48px; min-height: 0; gap: 36px; }
   .stage { height: 230px; }
   .three, .notes-grid, .research-grid { grid-template-columns: 1fr; }

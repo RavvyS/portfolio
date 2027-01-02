@@ -1,9 +1,9 @@
 import { Art } from "@/components/art"
+import { Carousel } from "@/components/carousel"
 import { CopyEmail } from "@/components/copy-email"
 import { Glyph } from "@/components/glyph"
 import { Hero } from "@/components/hero"
 import { Messy } from "@/components/messy"
-import { Slides } from "@/components/slides"
 import { Trip } from "@/components/trip"
 import { blur } from "@/lib/blur"
 import { help, me, moreSolo, moreTogether, notes, research, solo, together, type Project } from "@/lib/content"
@@ -57,7 +57,7 @@ function Shown({ items }: { items: Project[] }) {
 
 function ProjectList({ items }: { items: Project[] }) {
   return (
-    <Slides label="Collaborations">
+    <Carousel label="Collaborations">
       {items.map((p) => (
         <li key={p.name}>
           <Glyph name={p.glyph} />
@@ -68,7 +68,7 @@ function ProjectList({ items }: { items: Project[] }) {
           <Facts p={p} />
         </li>
       ))}
-    </Slides>
+    </Carousel>
   )
 }
 
